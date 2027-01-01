@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buy the Team</title>
+<meta name="claude:search" content="Buy the Team is a playable finance game about buying a sports franchise. The player picks baseball or football, advises a fictional billionaire, bids on one of six invented teams against rivals or passes, chooses the debt, then answers randomly drawn team and money questions over five seasons before selling. Short skippable popups explain each finance term and what could happen, and a playbook collects the terms. It ends with a grade, MOIC, IRR, three client questions and a one-page deal memo. Also: sports franchise tycoon, buyout simulator, investment banking game.">
+<meta name="description" content="Value a team, outbid your rivals, run it for five seasons and sell it. A free game that teaches how buyouts work.">
+<meta property="og:title" content="Buy the Team">
+<meta property="og:description" content="Value a team, outbid your rivals, run it for five seasons and sell it. A free game that teaches how buyouts work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3b40'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffd447'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* One palette in both themes: salt pink, lake teal, scoreboard yellow */
+:root{--pink:#f4ab9b;--salt:#fff6ef;--lake:#0d3b40;--deep:#08282c;--sun:#ffd447;--brick:#b8321f;--line:#e3cabd;--soft:#49686a;--head:'Bowlby One',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--pink);color:var(--lake);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,38px)}h3{font-size:18px}p{margin:0}
+button{font:800 17px/1.25 Figtree,system-ui,sans-serif;min-height:48px;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}h2:focus{outline:none}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{position:relative;background:#f9cdb5}
+#hero svg{display:block;width:100%;height:clamp(290px,48vh,460px)}
+#hero.small svg{height:clamp(130px,21vh,210px)}
+#hero h1{position:absolute;left:max(5vw,16px);top:clamp(16px,3.5vw,40px);font-size:clamp(36px,8vw,76px);color:var(--lake)}
+#hero.small h1{font-size:clamp(22px,4vw,34px);top:14px}
+#board{background:var(--lake);color:var(--salt);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px max(3vw,8px)}
+#board div{text-align:center;font-size:13px;padding:0 3px}
+#board div+div{border-left:2px solid #2b5b60}
+#board b{display:block;font:400 clamp(14px,3.7vw,30px)/1.25 var(--head);color:var(--sun)}
+</style>
+<header id="hero">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An old ballpark beside a pink salt lake, with snowy mountains behind it and a helmeted sentinel mascot">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9cdb5"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient>
+<linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b7a8"/><stop offset="1" stop-color="#ee8f82"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9a62"/><stop offset="1" stop-color="#3f7d52"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v460H0z"/><circle cx="800" cy="120" r="56" fill="#ffd447"/>
+<g id="hills"><path fill="#d99a90" d="M0 250 120 168l90 46 130-104 120 92 100-52 130 88 130-118 110 90 100-60 170 106v60H0z"/>
+<path fill="#fff6ef" d="m340 110-58 46 30-6 22 18 20-20 30 16 14-8zM820 120l-50 45 28-8 22 16 16-16 26 10 10-6zM560 150l-38 20 20 2 18 12 18-10 22 2z"/>
+</g><g id="town" style="display:none"><path fill="#d99a90" d="M0 286V190h70v-40h60v70h60v-90h70v60h50v-90h60v120h70v-50h80v40h60v-110h50v-26h10v26h20v130h60v-70h80v50h50v-90h70v60h60v-40h70v80h60v-60h60v110z"/></g><path fill="#4b7276" d="M0 280 150 216l130 56 150-70 150 66 170-60 160 62 130-48 160 56v40H0z"/>
+<path id="water" fill="url(#lk)" d="M0 286h1200v90H0z"/><path stroke="#fff6ef" stroke-width="5" stroke-linecap="round" d="M60 306h150M300 322h90M930 304h190M700 316h80"/>
+<!-- ballpark -->
+<path fill="#b8321f" d="M420 296q230-46 460 0v76H420z"/><path fill="#8f2416" d="M650 275q120 0 230 21v76H650z"/>
+<path fill="#fff6ef" d="M410 292q240-52 480 0v13q-240-50-480 0z"/>
+<g fill="#5d150c"><path d="M446 372v-34q14-16 28 0v34zM500 372v-38q14-16 28 0v38zM554 372v-40q14-16 28 0v40zM718 372v-40q14-16 28 0v40zM772 372v-38q14-16 28 0v38zM826 372v-34q14-16 28 0v34z"/></g>
+<g stroke="#0d3b40" stroke-width="7"><path d="M398 372V214M902 372V214"/></g><g fill="#0d3b40"><path d="M366 184h64v34h-64zM870 184h64v34h-64z"/></g>
+<g fill="#ffe98f"><circle cx="380" cy="194" r="6"/><circle cx="398" cy="194" r="6"/><circle cx="416" cy="194" r="6"/><circle cx="380" cy="208" r="6"/><circle cx="398" cy="208" r="6"/><circle cx="884" cy="194" r="6"/><circle cx="902" cy="194" r="6"/><circle cx="920" cy="208" r="6"/><circle cx="902" cy="208" r="6"/></g>
+<path fill="url(#gr)" d="M0 372q600-36 1200 0v88H0z"/><g id="bbx"><path fill="#d98d5f" d="M650 378 790 424 650 470 510 424z"/><path fill="#5f9a62" d="m650 396 84 28-84 28-84-28z"/><circle cx="650" cy="424" r="11" fill="#d98d5f"/></g><g id="fbx" style="display:none"><path stroke="#fff6ef" stroke-width="4" d="M330 386 290 460M430 380 410 460M530 376 522 460M630 375v85M730 377 740 460M1000 388 1050 460"/><path fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round" d="M560 440v-54M510 300v86h100v-86"/></g>
+<!-- sentinel -->
+<ellipse cx="850" cy="446" rx="70" ry="9" fill="#2d6242"/>
+<g id="bat"><path stroke="#8a4f24" stroke-width="15" stroke-linecap="round" d="M917 330 944 214"/><path stroke="#c77b3d" stroke-width="7" stroke-linecap="round" d="M915 328 941 216"/></g>
+<path fill="#0d3b40" d="M822 384h24v58h-34v-10zM856 384h24l10 48v10h-34z"/>
+<path fill="#fff6ef" d="M810 312q41-18 82 0l6 84H804z"/><path fill="#ecd3c6" d="M862 306q18 2 30 6l6 84h-30z"/>
+<path fill="#b8321f" d="M804 380h94v12h-94z"/><path fill="none" stroke="#fff6ef" stroke-width="20" stroke-linecap="round" d="M888 322l28 14M814 322l-14 42"/>
+<g id="ball" style="display:none" transform="rotate(-35 926 326)"><path fill="#8a4f24" d="M892 326q34-38 68 0-34 38-68 0z"/><path stroke="#fff6ef" stroke-width="4" d="M912 326h28M918 320v12M926 320v12M934 320v12"/></g><text id="crest" x="850" y="362" text-anchor="middle" font-family="Bowlby One,Impact" font-size="34" fill="#b8321f">S</text>
+<path fill="#e9a77d" d="M826 262h50v34q-25 24-50 0z"/><path fill="#0d3b40" d="M816 272q-4-54 35-54t35 54h-14v-10h-42v32h-14z"/><path fill="#ffd447" d="M846 196h10v38h-10zM816 262h70v8h-70z"/>
+<path fill="#b8321f" d="M836 198q15-22 32-4l-12 12h-12z"/><circle cx="840" cy="281" r="4" fill="#08282c"/><circle cx="862" cy="281" r="4" fill="#08282c"/><path d="M842 296q9 5 18 0" stroke="#08282c" stroke-width="3" fill="none"/>
+</svg>
+<h1>Buy the Team</h1>
+</header>
+<section id="board" aria-label="Scoreboard"></section>
+<style>
+main{background:var(--salt);padding:clamp(24px,4vw,48px) max(5vw,16px) 40px}
+#app{max-width:980px;margin:auto;display:grid;gap:20px}
+#app>p{max-width:66ch}.go{background:var(--lake);color:var(--salt);border:0;border-radius:8px;padding:14px 26px;justify-self:start}.go:hover{background:var(--brick)}
+.alt{background:none;border:2px solid var(--lake);border-radius:8px;padding:12px 20px;justify-self:start}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rows{display:grid;margin:0}.rows div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}.rows dt{color:var(--soft)}.rows dd{margin:0;font-weight:800;text-align:right;white-space:nowrap}
+.rows .tot{border-bottom:0;border-top:3px solid var(--lake)}.rows .tot dt{color:var(--lake);font-weight:800}
+.neg{color:var(--brick)}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.bar i{display:block;height:24px;background:var(--lake);border-radius:3px}.bar.me i{background:var(--brick)}.bar small{display:block;font-size:13px;color:var(--soft)}
+label{display:grid;gap:4px;font-weight:800}label output{font:400 30px/1.2 var(--head)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--brick);cursor:pointer}
+.say{background:var(--sun);border-radius:8px;padding:14px 18px;max-width:none!important;font-weight:600}
+.pick{display:grid;gap:12px}.pick button{display:grid;gap:4px;text-align:left;background:#fff;border:2px solid var(--lake);border-radius:8px;padding:14px 18px}.pick button:hover:enabled{background:var(--sun)}.pick span{font-weight:400;font-size:16px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.big b{display:block;font:400 clamp(25px,7vw,54px)/1.1 var(--head);color:var(--brick)}
+details{border-top:1px solid var(--line);padding-top:6px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:1.3em;color:var(--brick)}details[open]>summary::before{content:"–"}details p{max-width:66ch;padding-bottom:10px}
+footer{padding:24px max(5vw,16px) 36px}footer>div{max-width:980px;margin:auto}footer details{border-color:#c97d6e}footer p{margin-bottom:6px}
+.sports{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.sports button{display:grid;justify-items:center;gap:8px;align-content:start;background:#fff;border:2px solid var(--lake);border-radius:8px;padding:18px 10px}.sports button:hover{background:var(--sun)}.sports svg{width:min(100%,170px)}.sports strong{font:400 clamp(19px,5.5vw,30px)/1.1 var(--head)}.sports span{font-weight:400;font-size:15px}
+.teams{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.teams button{display:grid;gap:6px;text-align:left;background:#fff;border:2px solid var(--lake);border-radius:8px;padding:16px 18px}.teams button:hover:enabled{background:var(--sun)}.teams strong{font:400 20px/1.15 var(--head)}.teams span{font-weight:400;font-size:16px}
+.nums{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px;align-self:end}.nums b{font-weight:800;font-size:clamp(14px,4vw,17px)}.nums small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bid{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.bid>b{text-align:right}.bid small{display:block;font-size:13px;color:var(--soft)}.bid em{position:relative;height:30px;background:#f3e2d8;border-radius:3px}.bid em i{display:block;height:100%;background:var(--lake);border-radius:3px}.bid.me em i{background:var(--brick)}.bid.out{opacity:.5}.bid.lead>b{color:var(--brick)}.bid u{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--sun);outline:1px solid var(--lake)}
+.val em{display:flex}.val{grid-template-columns:4.2em minmax(0,1fr) 4.2em}.val .d,.key .d{background:var(--brick)!important}.key{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;padding:8px 0}.key i{width:14px;height:14px;background:var(--lake)}.key u{width:4px;height:18px;background:var(--sun);outline:1px solid var(--lake)}
+.call{grid-template-columns:minmax(0,15em) minmax(0,1fr) auto}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;padding-top:10px}.flows div{font-size:13px}.flows b{display:block;font-size:17px}
+.pick .right{background:#d5ebd9;border-color:#2d6242;opacity:1}.pick .wrong{background:#f8d9d0;border-color:var(--brick);opacity:1}
+.who{max-width:420px}.who input{font:400 16px Figtree,system-ui,sans-serif;color:inherit;background:#fff;border:2px solid var(--lake);border-radius:8px;padding:10px 12px;width:100%;min-height:48px}
+.memo{background:#fff;border:1px solid var(--line);border-top:10px solid var(--lake);padding:clamp(20px,5vw,48px);display:grid;gap:16px;box-shadow:0 8px 24px rgba(13,59,64,.14)}.memo h3{color:var(--brick);margin-bottom:4px}.memo>h3{margin:6px 0 -10px}.memo .ctx{color:var(--soft);font-size:15px}.memo .lead{font-size:18px;font-weight:600}.memo ul{margin:0;padding-left:1.1em}.memo li+li{margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;border-block:2px solid var(--lake);padding:14px 0}.facts div{font-size:14px;color:var(--soft)}.facts b{display:block;font-size:19px;color:var(--lake)}
+.yrs>div{display:grid;grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}.yrs small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ask{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--brick);justify-self:start}
+dialog{border:0;padding:0;margin:auto;width:min(620px,calc(100vw - 24px));max-height:min(86dvh,760px);border-radius:12px;background:var(--salt);color:var(--lake);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(8,40,44,.62)}
+#pbody{overflow-y:auto;padding:22px 20px 14px;display:grid;gap:12px}#pbody h2{font-size:clamp(23px,6vw,30px)}#pbody .ctx{color:var(--soft);font-size:15px}
+.what{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px}.what p{display:grid;grid-template-columns:1.4em minmax(0,1fr);font-size:16px;line-height:1.4}.what i{font-style:normal;font-weight:800;color:var(--lake)}.what i.no{color:var(--brick)}
+#pfoot{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 20px;border-top:2px solid var(--lake);background:var(--salt)}#pfoot .ask{font-size:15px}
+.bar2{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;max-width:980px;margin:0 auto 14px;font-size:15px}.bar2 .ask{font-size:15px;min-height:44px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<main><div class="bar2"><button class="ask" id="book"></button><button class="ask" id="tipsw"></button></div><div id="app"></div></main>
+<dialog id="pop" aria-labelledby="ph"><div id="pbody"></div><div id="pfoot"></div></dialog>
+<footer><div>
+<details><summary>Where the numbers come from</summary>
+<p>Every team, buyer, league rule and decision is invented. The numbers are set to feel realistic.</p>
+<p><b>Sale multiples:</b> <a href="https://baseball.realgm.com/wiretap/60781/MLB-Average-Franchise-Value-Rises-12-Percent-To-$317-Billion">Sportico's 2026 estimates</a> put the average top-league team at about 7.2x revenue in baseball and 10.3x in football. Our comparable sales run from 4.8x to 6.6x in baseball and 8.4x to 10.6x in football, since most of our teams are in smaller markets.</p>
+<p><b>Our own assumptions:</b> revenue grows 3% a year before your decisions, with faster growth in bigger or booming markets. Payroll grows 4% and other costs 3%. Winning adds to both revenue growth and the sale multiple. Debt is limited to 1.8x revenue in baseball and 1.5x in football. Decision costs scale with team size. Taxes and lawyers are left out.</p>
+<p><b>Questions:</b> each run draws five team decisions and five money decisions from a larger pool, and skips ones you've seen recently on this device.</p></details>
+</div></footer>
+<script>
+/*ENGINE*/
+// All money is in $ millions. This part holds every rule and question in the game.
+const R={rate:.065,years:5,target:.10};
+/* HOW TO ADD A QUESTION
+   q(id, title, setup, [option, option, option]) and o(name, hint, effects). In the text, {15} means $15M for a
+   small baseball team and scales up for bigger ones. Effects:
+   w wins now · later.w wins in later years · g revenue growth this year · later.g growth in later years
+   pay yearly payroll · other yearly costs · rev yearly revenue · cost paid once · cash received once · m sale multiple
+   risk {p chance, hit [growth], miss [growth]}
+   rate sets the interest rate · add changes it · float lets it move · inject cash from Dot · stake share sold, disc its discount
+   divi cash paid to owners · sale {fix, fee, prem, late, lo, hi} how the final sale works · did what the recap says */
+const o=(n,h,e={})=>({n,h,...e}),q=(id,t,d,c)=>({id,t,d,c});
+const BB={
+bad:[
+q("b-roster","The roster needs work","The best hitter batted .241. What's the plan?",[
+ o("Rebuild with young players","Saves {15} a year in payroll. Slow start, bigger payoff over the next two years.",{pay:-15,w:3,later:{w:[10,9]}}),
+ o("Sign two stars","Adds {34} a year in payroll. Wins and ticket sales jump right away.",{pay:34,w:19,g:.04}),
+ o("Fix the front office first","Costs {10} once. Better scouting brings steady improvement.",{cost:10,w:8,later:{w:[6,5]}})]),
+q("b-pick","You have the first pick in the draft","Everyone in the league wants it. Nobody wants the season that earned it.",[
+ o("Take the teenage shortstop","Could be a superstar, but he needs two years.",{w:0,later:{w:[10,13]}}),
+ o("Take the college pitcher","Ready now, with less upside.",{w:9,later:{w:[5]}}),
+ o("Trade the pick for veterans","Adds {18} a year in payroll and plenty of wins right away.",{pay:18,w:18,g:.02})])],
+bloat:[
+q("b-aging","You're paying stars for who they used to be","Three players over 36 take up half the payroll.",[
+ o("Trade the veterans and eat some salary","Costs {30} once, then saves {40} a year. Wins drop this season.",{cost:30,pay:-40,w:-10,later:{w:[4,5]}}),
+ o("Keep the band together","One more run at the playoffs, at full price.",{w:10,g:.03}),
+ o("Let contracts run out","Saves {22} a year, with a smaller dip in wins.",{pay:-22,w:-3,later:{w:[2]}})]),
+q("b-ace","Your most expensive pitcher can't lift his arm","He has three years left on his contract and a very nice boat.",[
+ o("Buy out the ace","Costs {35} once and saves {28} a year.",{cost:35,pay:-28,w:-2}),
+ o("Wait for the ace to heal","No savings, but he could come back strong next year.",{w:-3,later:{w:[13]}}),
+ o("Move the ace to the bullpen","Saves {8} a year and gets some value back.",{pay:-8,w:4})])],
+good:[
+q("b-push","You have a decent team. Now what?","Good enough to hope, not good enough to plan a parade.",[
+ o("Go all in on an ace","Adds {26} a year in payroll. More wins and more ticket sales.",{pay:26,w:12,g:.025}),
+ o("Invest in the farm system","Costs {15} once. Cheap young talent arrives over the next two years.",{cost:15,w:1,later:{w:[8,8]}}),
+ o("Sell high on two veterans","Saves {24} a year. Wins slip and fans grumble.",{pay:-24,w:-5})]),
+q("b-closer","Half the league wants your closer","He's the best in baseball at working one inning a night.",[
+ o("Trade the closer for three prospects","Saves {10} a year. You'll lose some close games first.",{pay:-10,w:-5,later:{w:[7,5]}}),
+ o("Pay the closer to stay","Adds {12} a year in payroll. Leads stay safe.",{pay:12,w:6,g:.01}),
+ o("Swap the closer for a power hitter","Same payroll. More home runs, more blown leads.",{w:1,g:.015})])],
+start:[
+q("b-gm","Who should run the baseball side?","The last general manager left a note that just says “sorry.”",[
+ o("Hire a stats-minded outsider","Costs {12} to build a data team. Improvement builds each year.",{cost:12,w:4,later:{w:[7,6]}}),
+ o("Hire a famous former manager","Adds {16} a year in costs. Fans and free agents love him.",{other:16,w:12,g:.03}),
+ o("Promote the assistant","No cost. Small, steady gains.",{w:4,later:{w:[3,3]}})])],
+mid:[
+q("b-tv","The TV contract is up","Local TV is shaky across the league. How do you sell your games?",[
+ o("Take the guaranteed deal","Revenue rises about 6% this year. No risk.",{g:.06}),
+ o("Launch your own streaming service","Costs {25}. Has a 60% chance of adding about 12% to revenue over two years. A flop adds 1%.",{cost:25,risk:{p:.6,hit:[.07,.05],miss:[.01,0]}}),
+ o("Sign a short deal","Revenue rises about 3%. The next owner gets to renegotiate, which raises your sale multiple.",{g:.03,m:.2})]),
+q("b-star","Your star shortstop wants a deal","He's 24, and his jersey outsells everyone else's combined.",[
+ o("Extend the star shortstop","Adds {24} a year in payroll. Keeps wins, fans and future buyers happy.",{pay:24,w:6,g:.025,m:.1}),
+ o("Trade the shortstop for prospects","Saves {12} a year. Wins drop now and bounce back next season.",{pay:-12,w:-6,g:-.01,later:{w:[11]}}),
+ o("Let the shortstop play out his contract","No cost today. Buyers see a star about to leave.",{m:-.04})]),
+q("b-concert","A promoter wants to book your outfield","Ten summer concerts. The grounds crew is already crying.",[
+ o("Build a concert business","Costs {22}. Revenue grows this year and next, but the grass suffers.",{cost:22,w:-3,g:.025,later:{g:[.03]}}),
+ o("Rent the field twice a year","A small, easy revenue bump.",{g:.012}),
+ o("Protect the grass","No concerts. Your infielders send a thank-you card.",{w:4})]),
+q("b-uniform","Marketing wants new uniforms","The current ones haven't changed since 1987, and neither have some of the stains.",[
+ o("Try bold new uniforms","Costs {8}. Has a 50% chance of adding about 6% to revenue. Otherwise it's a meme.",{cost:8,risk:{p:.5,hit:[.05,.01],miss:[-.005,0]}}),
+ o("Bring back the throwbacks","Costs {5}. Revenue rises about 2%.",{cost:5,g:.02}),
+ o("Keep the old uniforms","No cost, and traditional fans approve.",{m:.04})]),
+q("b-deadline","It's the trade deadline, and you're three games out","Your phone has 61 missed calls.",[
+ o("Buy a big bat","Costs {20} this season. Wins and ticket sales rise.",{cost:20,w:9,g:.03}),
+ o("Sell for the future","Saves {8} a year. Wins drop now and come back later.",{pay:-8,w:-6,later:{w:[10,4]}}),
+ o("Make no trades","No cost. The clubhouse appreciates the trust.",{w:3})]),
+q("b-academy","Scouts want a training academy overseas","Talent there is cheap. Plane tickets for the whole staff are not.",[
+ o("Build a full academy","Costs {28}. Strong young players arrive over the next two years.",{cost:28,later:{w:[8,12]},m:.06}),
+ o("Share one with another team","Costs {10}. Half the players, half the headaches.",{cost:10,later:{w:[5,5]}}),
+ o("Spend on TV ads instead","Costs {6}. Revenue rises about 2%.",{cost:6,g:.02})])],
+old:[
+q("b-park","The ballpark is falling apart","It opened in 1964, and chunks of the upper deck are now in the lower deck.",[
+ o("Renovate the ballpark","Costs {90}. Revenue rises about 8%, plus a higher sale multiple.",{cost:90,g:.08,m:.15}),
+ o("Build a ballpark district","Costs {250}. Shops and apartments add revenue for three years, plus the biggest multiple boost.",{cost:250,g:.05,later:{g:[.06,.05]},m:.3}),
+ o("Patch the ballpark","Costs {15}. Buyers will notice, so the sale multiple drops.",{cost:15,m:-.1})]),
+q("b-downtown","The mayor wants you downtown","She has a site, a slogan and no budget.",[
+ o("Build a new downtown ballpark","Costs {330}. Revenue grows for three years, and buyers pay more.",{cost:330,g:.04,later:{g:[.08,.06]},m:.35}),
+ o("Upgrade the old ballpark","Costs {70}. Better seats and food lift revenue about 7%.",{cost:70,g:.07,m:.08}),
+ o("Keep the old ballpark as is","No cost. The mayor stops returning your calls.",{m:-.08})])],
+new:[
+q("b-land","The land next door is for sale","Your ballpark is in great shape. The parking lot beside it could be more.",[
+ o("Build a ballpark district","Costs {235}. Shops and apartments add revenue for three years and raise the sale multiple.",{cost:235,g:.05,later:{g:[.05,.04]},m:.2}),
+ o("Add premium suites","Costs {45}. Revenue rises about 6%.",{cost:45,g:.06}),
+ o("Leave the land alone","No cost. Someone else builds there instead.")]),
+q("b-roof","Fans are tired of rain delays","Last season, one game finished at 2:40 in the morning.",[
+ o("Add a retractable roof","Costs {215}. Better crowds now and year-round events later.",{cost:215,g:.05,later:{g:[.05,.03]},m:.18}),
+ o("Cover the upper deck","Costs {50}. Revenue rises about 5%.",{cost:50,g:.05,m:.04}),
+ o("Hand out ponchos","Costs {2}. Revenue rises a little. Ponchos are popular.",{cost:2,g:.01})])],
+late:[
+q("b-last","One season left before you sell","Buyers are watching. What do you show them?",[
+ o("Cut payroll","Saves {34}. Looks lean, but hurts on the field.",{pay:-34,w:-6}),
+ o("Push for the playoffs","Costs {25} for short-term talent. Wins and revenue rise.",{cost:25,w:10,g:.03}),
+ o("Sell more season tickets","Costs {6}. A steady revenue bump of about 3%.",{cost:6,g:.03})]),
+q("b-legend","Your legend is retiring","He's 41, beloved, and hitting .198.",[
+ o("Throw a season-long farewell tour","Costs {9}. Ticket and merch sales jump, and wins dip.",{cost:9,w:-3,g:.045}),
+ o("Give the legend's spot to a rookie","Saves {12} and wins more games. Fans boo you personally.",{pay:-12,w:6,g:-.005}),
+ o("Make the legend a coach","Costs {2}. A nice ending for everyone.",{cost:2,w:3,g:.012})]),
+q("b-prospect","Your best prospect is ready early","Calling him up now means the next owner gets one less cheap year from him.",[
+ o("Call up the top prospect","Fans pack the place. Buyers mind a little.",{w:9,g:.025,m:-.04}),
+ o("Keep the prospect in the minors","Buyers love cheap future talent.",{m:.13}),
+ o("Trade the prospect for two stars","Adds {22} in payroll. A lot of wins right now.",{pay:22,w:14,g:.03})])]};
+const FB={
+bad:[
+q("f-qb","You don't have a quarterback","Last year you started four, and one of them was the punter.",[
+ o("Draft a rookie quarterback","Cheap and raw. The payoff comes over the next two years.",{pay:-6,w:2,later:{w:[10,10]}}),
+ o("Sign a veteran quarterback","Adds {22} a year in payroll. Wins and ticket sales jump right away.",{pay:22,w:19,g:.03}),
+ o("Build the offensive line first","Adds {8} a year. Whoever plays quarterback will at least stay upright.",{pay:8,w:8,later:{w:[6,5]}})]),
+q("f-pick","You have the first pick in the draft","The whole league is calling. So is your dentist, who has thoughts on linebackers.",[
+ o("Take the pass rusher","Ready to play now, and fun to watch.",{w:9,g:.01,later:{w:[5]}}),
+ o("Trade down for a pile of picks","Nothing this year. Lots of young talent after that.",{w:0,later:{w:[10,12]}}),
+ o("Trade the pick for two veteran stars","Adds {14} a year in payroll and wins right away.",{pay:14,w:17,g:.015})])],
+bloat:[
+q("f-cap","You're in salary cap trouble","You owe {20} to players who now host podcasts.",[
+ o("Cut the veterans","Costs {24} once, then saves {26} a year. Wins drop this season.",{cost:24,pay:-26,w:-10,later:{w:[5,6]}}),
+ o("Bring back the same roster","One more try with the same expensive roster.",{w:9,g:.02}),
+ o("Trim payroll slowly","Saves {13} a year, with a smaller dip in wins.",{pay:-13,w:-3,later:{w:[2]}})]),
+q("f-back","Your running back's knees are shot","He's owed three more years. His knees are owed an apology.",[
+ o("Release the running back","Costs {20} once and saves {16} a year.",{cost:20,pay:-16,w:-2}),
+ o("Give the running back a year to recover","No savings, but he could come back strong.",{w:-3,later:{w:[12]}}),
+ o("Use the running back as a receiver","Saves {5} a year and gets some value back.",{pay:-5,w:4})])],
+good:[
+q("f-push","You're good, but not scary","Every preview magazine calls you “solid,” which hurts.",[
+ o("Sign the best pass rusher available","Adds {16} a year in payroll. More wins and more ticket sales.",{pay:16,w:12,g:.018}),
+ o("Stockpile draft picks","Costs {8} in scouting. Cheap young talent arrives over the next two years.",{cost:8,w:0,later:{w:[8,9]}}),
+ o("Trade two veterans at their peak","Saves {15} a year. Wins slip.",{pay:-15,w:-5})]),
+q("f-corner","Three teams want your star cornerback","He covers receivers better than your stadium roof covers fans.",[
+ o("Trade the cornerback for first-round picks","Saves {7} a year. The defense struggles first.",{pay:-7,w:-6,later:{w:[8,6]}}),
+ o("Pay the cornerback to stay","Adds {8} a year in payroll. Passing on you stays hard.",{pay:8,w:7,g:.008}),
+ o("Swap the cornerback for a receiver","Same payroll. More touchdowns for both teams.",{w:1,g:.015})])],
+start:[
+q("f-coach","You need a head coach","The last one was fired at halftime.",[
+ o("Hire the young play-caller","Costs {8}. Messy at first, then the offense takes off.",{cost:8,w:3,later:{w:[8,7]}}),
+ o("Hire the big name with a ring","Adds {9} a year in costs. Instant respect and ticket sales.",{other:9,w:12,g:.022}),
+ o("Promote the defensive coordinator","No cost. Small, steady gains.",{w:4,later:{w:[3,3]}})])],
+mid:[
+q("f-abroad","The league wants to send you overseas","One home game a year in London or Munich.",[
+ o("Go all in on a foreign fan base","Costs {18}. Revenue grows this year and next, and jet lag costs you games.",{cost:18,w:-4,g:.03,later:{g:[.03]}}),
+ o("Play one game and come home","A small revenue bump.",{w:-1,g:.014}),
+ o("Keep every home game","Season-ticket holders cheer, and you win a bit more.",{w:4})]),
+q("f-star","Your star receiver wants to be paid","He posted a photo of an empty piggy bank. It got 4 million likes.",[
+ o("Make the receiver the highest paid","Adds {15} a year in payroll. Keeps wins, fans and future buyers happy.",{pay:15,w:6,g:.018,m:.1}),
+ o("Trade the receiver for picks","Saves {7} a year. Wins drop now and bounce back next season.",{pay:-7,w:-6,g:-.008,later:{w:[11]}}),
+ o("Use the franchise tag","Adds {5} for now. Buyers see a star about to leave.",{pay:5,w:3,m:-.03})]),
+q("f-series","A streaming service wants to film your season","Cameras everywhere, including the ice baths.",[
+ o("Give the film crew full access","Has a 55% chance of adding about 8% to revenue over two years. A dud distracts everyone.",{w:-2,risk:{p:.55,hit:[.05,.03],miss:[.005,0]}}),
+ o("Make your own show","Costs {7}. Revenue rises about 2.5%.",{cost:7,g:.025}),
+ o("Close the locker room","No cameras. The team stays focused.",{w:5})]),
+q("f-science","Your trainers want a sports science lab","Right now, recovery is a bucket.",[
+ o("Build the best lab in the league","Costs {26}. Fewer injuries each year, and free agents notice.",{cost:26,w:4,later:{w:[7,6]},m:.05}),
+ o("Partner with a university","Costs {8}. A solid upgrade.",{cost:8,w:3,later:{w:[3,2]}}),
+ o("Buy a nicer bucket","Costs almost nothing. Spend the money on marketing instead.",{g:.01})]),
+q("f-deadline","It's the trade deadline, and you're on the edge","One more win might mean the playoffs. One more injury might mean golf.",[
+ o("Trade for a star","Costs {14} this season. Wins and ticket sales rise.",{cost:14,w:9,g:.022}),
+ o("Sell for draft picks","Saves {5} a year. Wins drop now and come back later.",{pay:-5,w:-6,later:{w:[10,4]}}),
+ o("Trust the locker room","No cost. Players appreciate it.",{w:3})]),
+q("f-uniform","The helmet designer has a wild idea","It glows.",[
+ o("Make the helmets glow in the dark","Costs {8}. Has a 50% chance of adding about 5% to revenue. Otherwise it's a meme.",{cost:8,risk:{p:.5,hit:[.04,.01],miss:[-.004,0]}}),
+ o("Bring back the 1970s look","Costs {4}. Revenue rises about 1.5%.",{cost:4,g:.015}),
+ o("Keep the old uniforms","No cost, and traditional fans approve.",{m:.04})])],
+old:[
+q("f-stadium","Your stadium is the oldest in the league","The scoreboard still uses light bulbs, and only half of them.",[
+ o("Renovate the stadium","Costs {100}. Revenue rises about 7%, plus a higher sale multiple.",{cost:100,g:.07,m:.14}),
+ o("Build a domed stadium","Costs {270}. Adds concerts, playoffs and big events over three years, plus the biggest multiple boost.",{cost:270,g:.03,later:{g:[.06,.05]},m:.3}),
+ o("Replace the scoreboard bulbs","Costs {10}. Buyers will notice the rest.",{cost:10,m:-.09})]),
+q("f-suburb","A suburb offers you 200 acres","It's mostly corn, but the highway is close.",[
+ o("Build a stadium village","Costs {330}. Hotels, shops and a stadium that earns all year.",{cost:330,g:.03,later:{g:[.07,.05]},m:.32}),
+ o("Use the offer to fix up the old place","Costs {75}. Better suites lift revenue about 5.5%.",{cost:75,g:.055,m:.08}),
+ o("Turn down the suburb","No cost. Buyers wonder about your plan.",{m:-.07})])],
+new:[
+q("f-land","Your stadium sits empty 340 days a year","It's beautiful. It's also very quiet in March.",[
+ o("Build an entertainment district","Costs {250}. Adds revenue for three years and raises the sale multiple.",{cost:250,g:.04,later:{g:[.05,.04]},m:.2}),
+ o("Add field-level suites","Costs {45}. Revenue rises about 5%.",{cost:45,g:.05}),
+ o("Leave the stadium area alone","No cost, and no plan for March.")]),
+q("f-practice","The practice facility has one working shower","Free agents visit, then suddenly remember other plans.",[
+ o("Build a campus with a public sports center","Costs {205}. Wins improve, and fees add revenue for three years.",{cost:205,w:4,g:.03,later:{g:[.04,.03],w:[4]},m:.15}),
+ o("Modernize the building","Costs {40}. Players stay healthier and happier.",{cost:40,w:6,later:{w:[5]},m:.05}),
+ o("Fix the shower","Costs {1}. Morale improves slightly.",{cost:1,w:1})])],
+late:[
+q("f-last","One season left before you sell","Buyers are watching. What do you show them?",[
+ o("Cut payroll","Saves {20}. Looks lean, but hurts on the field.",{pay:-20,w:-6}),
+ o("Push for a deep playoff run","Costs {17} for short-term talent. Wins and revenue rise.",{cost:17,w:10,g:.022}),
+ o("Sell more premium seats","Costs {5}. Revenue rises about 2.5%.",{cost:5,g:.025})]),
+q("f-host","The league will let you host its biggest game","Your city has the hotels. Barely.",[
+ o("Host the big game","Costs {24}. Revenue jumps, and buyers are impressed.",{cost:24,g:.035,m:.08}),
+ o("Host the draft instead","Costs {6}. A party with fewer parking problems.",{cost:6,g:.02}),
+ o("Focus on football","No events. The team wins a bit more.",{w:6})]),
+q("f-legend","Your legendary quarterback is fading","He's 40, beloved, and throws mostly to the other team.",[
+ o("Give the quarterback a farewell season","Costs {6}. Ticket and merch sales jump, and wins dip.",{cost:6,w:-4,g:.035}),
+ o("Start the rookie quarterback","Saves {9} and wins more games. Talk radio melts down.",{pay:-9,w:6,g:-.004}),
+ o("Split time at quarterback","Nobody is thrilled, but it sort of works.",{w:3,g:.01})])]};
+const FIN={
+start:[
+q("m-terms","Choose the team's loan terms","This rate applies to everything the team owes, now and later.",[
+ o("Lock in a fixed rate","7% every year. No surprises.",{rate:.07,did:"Your interest rate is locked at 7%."}),
+ o("Take a floating rate","Starts at 6%, then moves up or down with the economy each year.",{rate:.06,float:1,did:"Your floating rate starts at 6%."}),
+ o("Have Dot pay down debt","Dot puts in {50} more of her own money, and the bank offers 6.5%.",{rate:.065,inject:50,did:"Dot put in another {50} to cut the debt."})]),
+q("m-lenders","Three lenders want your business","One of them brought muffins.",[
+ o("Borrow from the big bank","6% a year, plus a {6} fee today.",{rate:.06,cost:6,did:"The big bank charged its fee and gave you 6%."}),
+ o("Borrow from the local lender","6.75% a year, with no fee. Also, the muffins.",{rate:.0675,did:"The local lender set your rate at 6.75%."}),
+ o("Borrow from the bond market","Starts at 5.75%, but the rate moves every year.",{rate:.0575,float:1,did:"Your bonds start at 5.75%, and the rate can move."})]),
+q("m-cushion","Dot is nervous about running out of cash","She once lost a truck company to one bad winter.",[
+ o("Add a cash cushion","Dot puts in {60} to lower the debt.",{inject:60,did:"Dot added a {60} cushion."}),
+ o("Trim the office budget","Saves {7} a year. Scouting gets worse, so wins dip.",{other:-7,w:-4,did:"Office cuts now save {7} a year."}),
+ o("Keep the budget as it is","No changes. More risk, and more of Dot's money stays free.",{did:"You kept the budget as it was."})])],
+mid:[
+q("m-naming","A mattress company wants to name your stadium","Their offer is real money. Their slogan is “Sleep Through the Game.”",[
+ o("Take yearly naming payments","Adds {16} to revenue every year. Buyers pay a multiple of that when you sell.",{rev:16,did:"Naming rights now bring in {16} a year."}),
+ o("Take the naming money upfront","{125} in cash today, and nothing later.",{cash:125,did:"The naming deal paid {125} upfront."}),
+ o("Keep the historic name","No cash, but fans love it. Small boosts to revenue and the sale multiple.",{g:.018,m:.14,did:"Fans cheered when the old name stayed."})]),
+q("m-bank","The bank calls with an idea","The team has grown, so lenders are willing to do more.",[
+ o("Borrow to pay Dot early","The team borrows up to {180} and hands it to its owners this year.",{divi:180,did:"The team borrowed money and paid it out to its owners."}),
+ o("Refinance the debt","Pay a {2} fee to cut the interest rate by 1.25 points.",{cost:2,add:-.0125,did:"Refinancing cut your interest rate."}),
+ o("Leave the debt alone","No fees, no new debt.",{did:"You left the debt alone."})]),
+q("m-suites","A company wants ten years of luxury suites","They'd pay today, at a discount. They also want unlimited shrimp.",[
+ o("Take cash now for the suites","{75} today, but yearly revenue drops about 2%.",{cash:75,g:-.02,did:"The suite deal paid {75} today."}),
+ o("Keep selling suites yearly","Revenue rises about 2%.",{g:.02,did:"Suite prices went up this year."}),
+ o("Turn half the suites into a fan club","Costs {12}. Revenue rises about 3.5%.",{cost:12,g:.035,did:"The new fan club sold out."})]),
+q("m-tickets","Should you raise ticket prices?","The economics team says yes. The guy in section 214 says something else.",[
+ o("Raise prices 10%","Revenue rises about 5% now, then slips next year as some fans leave.",{g:.05,later:{g:[-.022]},did:"Higher prices brought in more money this year."}),
+ o("Use prices that change by game","Costs {7}. Big games cost more and small games less. Revenue rises about 3.2%.",{cost:7,g:.032,did:"Game-by-game pricing is live."}),
+ o("Freeze prices","Fans remember. Revenue grows next year, and buyers like the loyalty.",{m:.06,later:{g:[.022]},did:"Fans loved the price freeze."})]),
+q("m-lease","An investor offers to buy your practice facility","You'd rent it back. Nothing changes except who owns the building.",[
+ o("Sell the facility and rent it back","{100} in cash today, then {7} a year in rent.",{cash:100,other:7,m:-.05,did:"You sold the facility for {100} and now pay rent."}),
+ o("Buy the garages next door too","Costs {60}. Adds {13} to revenue every year.",{cost:60,rev:13,did:"The garages now bring in {13} a year."}),
+ o("Keep the practice facility","No cash in, no cash out.",{did:"You kept the practice facility."})]),
+q("m-merch","A T-shirt company is for sale","It makes your merchandise. It also makes shirts that say “World's Okayest Dad.”",[
+ o("Buy the T-shirt company","Costs {48}. Has a 65% chance of adding about 6% to revenue. Otherwise 1%.",{cost:48,risk:{p:.65,hit:[.05,.01],miss:[.01,0]},did:"You own a T-shirt company now."}),
+ o("License your logo to them","Adds {5} to revenue every year. No risk.",{rev:5,did:"Logo licensing brings in {5} a year."}),
+ o("Stay out of T-shirts","No cost, and buyers like a simple business.",{m:.03,did:"You stuck to sports."})]),
+q("m-founder","A tech founder wants a small piece","He'll pay extra for a good seat and a title that sounds important.",[
+ o("Sell the founder 10% at a premium","He pays 15% more than it's worth today. Dot keeps 90% of what she owns now.",{stake:.1,disc:-.15,did:"The founder joined, and the cash cut your debt."}),
+ o("Sell the founder a sponsorship instead","Adds {6} to revenue every year.",{rev:6,did:"His company now sponsors your pregame show for {6} a year."}),
+ o("Keep all of Dot's shares","Dot keeps every share she has.",{did:"Dot kept her shares."})])],
+build:[
+q("m-pay","How will you pay for this year?","Big projects are expensive. Someone has to put up the money.",[
+ o("Borrow the money","Any shortfall goes on the team's debt. Dot keeps all her shares.",{did:"You covered this year with the team's own cash and borrowing."}),
+ o("Sell 20% to a new partner","Brings in cash now at a 5% discount. Dot keeps 80% of what she owns now.",{stake:.2,disc:.05,did:"A new partner bought in, and the cash cut your debt."}),
+ o("Ask Dot for more cash","Dot puts in {120}. Less debt, but her return has to cover more money.",{inject:120,did:"Dot put in another {120}."})]),
+q("m-city","The city offers to help pay","There's a catch. There's always a catch.",[
+ o("Take the city's grant","{60} in cash, but you owe the city {7} a year in extra services.",{cash:60,other:7,did:"The city paid {60} toward this year's plans."}),
+ o("Use tax-free city bonds","Costs {4} in fees. Your interest rate drops by 1 point.",{cost:4,add:-.01,did:"City bonds lowered your interest rate."}),
+ o("Keep politics out of it","No help and no strings. Buyers like a clean deal.",{m:.06,did:"You turned down the city's help."})]),
+q("m-license","Should fans pay for the right to buy tickets?","It's called a seat license. Fans have other names for it.",[
+ o("Sell seat licenses","{80} in cash now. Some fans leave, so revenue slips about 1.5%.",{cash:80,g:-.015,did:"Seat licenses raised {80}."}),
+ o("Sell seat licenses to companies only","{30} in cash now. Regular fans barely notice.",{cash:30,g:-.002,did:"Corporate seat licenses raised {30}."}),
+ o("Skip seat licenses","No cash. Fans reward you with about 1.5% more revenue.",{g:.015,did:"Fans were glad you skipped seat licenses."})])],
+late:[
+q("m-sale","How do you want to sell?","The season is over. Time to pick a sale process.",[
+ o("Hire a bank and run an auction","Costs 1.5% of the price. More bidders usually means a higher multiple, but not always.",{sale:{fee:.015,lo:-.05,hi:.3},did:"The bank is lining up bidders."}),
+ o("Sell quietly to one buyer","No fee and no surprises, good or bad.",{sale:{fix:.05},did:"Your buyer is ready to sign."}),
+ o("Let the buyer pay part later","The price rises 5%, but 30% of it arrives two years after the sale.",{sale:{prem:.05,late:.3},did:"The buyer agreed to pay part of the price later."})]),
+q("m-offers","Three offers are on the table","One is written on a napkin. It's not the worst one.",[
+ o("Take the all-cash offer","A 2% discount, but the multiple is locked in.",{sale:{fix:.05,prem:-.02},did:"The cash buyer is ready to close."}),
+ o("Go with the overseas group","Could pay a lot more or quite a bit less once they study the books.",{sale:{lo:-.35,hi:.5},did:"The overseas group is studying your books."}),
+ o("Go with the former player's group","Pays 7% more, but 40% of it arrives two years later.",{sale:{prem:.07,late:.4},did:"The former player's group agreed to pay in two parts."})]),
+q("m-prep","Should you polish the team before selling?","The bank suggests it. The bank also charges for it.",[
+ o("Pay for a full audit","Costs {5}. Clean books raise the sale multiple a little.",{cost:5,m:.07,did:"The audit came back clean."}),
+ o("Go on a buyer roadshow","Costs {16}. Dinners, videos and a much wider range of outcomes.",{cost:16,sale:{lo:-.08,hi:.36},did:"Your roadshow met with forty buyers."}),
+ o("Sell the team as is","No cost. Buyers will find the squeaky doors themselves.",{did:"You listed the team as is."})])]};
+// base = sale multiple for an average version of the team. fair = multiple where an average owner earns roughly 10% a year.
+// Team quality uses a 162-game scale for both sports, and football converts it to 17 games on screen.
+const SP={
+bb:{name:"Baseball",adj:"baseball",park:"ballpark",cash:2400,capX:1.8,mx:1,k:1,lo:4,hi:7,mid:5,Q:BB,
+ teams:[
+ {id:"sls",city:"Salt Lake",name:"Sentinels",wins:42,rev:280,pay:95,other:150,mk:0,home:72,base:4.95,fair:5.15,park:"old",hill:1,type:"bad",why:"The worst record in the league, in a city that loves baseball anyway."},
+ {id:"boi",city:"Boise",name:"Larks",wins:64,rev:245,pay:80,other:135,mk:-.003,home:70,base:4.65,fair:5.05,park:"new",hill:1,type:"bad",why:"Tiny market, tidy books and a new ballpark that's rarely full."},
+ {id:"nol",city:"New Orleans",name:"Herons",wins:71,rev:300,pay:162,other:150,mk:0,home:72,base:4.95,fair:4.95,park:"old",type:"bloat",why:"Losing money on a roster of expensive 36-year-olds."},
+ {id:"cha",city:"Charlotte",name:"Lanterns",wins:81,rev:320,pay:122,other:150,mk:.002,home:75,base:5.05,fair:5.8,park:"new",type:"good",why:"Solid and profitable. The safe choice, if the price is fair."},
+ {id:"nas",city:"Nashville",name:"Nightjars",wins:88,rev:345,pay:152,other:160,mk:.012,home:76,base:5.1,fair:6.3,park:"old",type:"good",why:"Winning in a booming city, and every buyer knows it."},
+ {id:"jer",city:"Jersey City",name:"Ferrymen",wins:78,rev:470,pay:214,other:204,mk:.004,home:77,base:5.65,fair:6.3,park:"old",type:"good",why:"A huge market with a huge price. It could take all of Dot's money."}],
+ comps:[["Great Lakes Freighters","96 wins, big market",450,2970],["Portland Foghorns","89 wins, new ballpark",350,2170],["Tidewater Pilots","74 wins",310,1767],["Louisville Kingfishers","66 wins",290,1508],["Omaha Switchmen","58 wins, old ballpark",270,1296]],
+ ev:[["A seagull stole a live ball and went viral. Merch sales jumped.",{g:.012}],["Your ace missed four months with a sore elbow.",{w:-5}],["An unknown rookie hit 31 home runs.",{w:5,g:.005}],["Your center fielder crashed into the wall and lost to the wall.",{w:-4}],["Your team won 11 straight, and the whole city bought hats.",{w:4,g:.01}]]},
+fb:{name:"Football",adj:"football",park:"stadium",cash:7000,capX:1.5,mx:1.75,k:1.25,lo:7,hi:12,mid:9,Q:FB,
+ teams:[
+ {id:"oma",city:"Omaha",name:"Railmen",wins:42,rev:560,pay:285,other:210,mk:0,home:74,base:9.55,fair:9,park:"old",type:"bad",why:"The worst record in the league, and somehow the stadium still sells out."},
+ {id:"abq",city:"Albuquerque",name:"Sandhogs",wins:60,rev:520,pay:268,other:195,mk:-.002,home:72,base:9,fair:8.8,park:"new",hill:1,type:"bad",why:"A small market with a shiny new stadium and very little to cheer for."},
+ {id:"san",city:"San Antonio",name:"Longriders",wins:75,rev:600,pay:345,other:225,mk:.003,home:75,base:9,fair:8.9,park:"old",type:"bloat",why:"Great fans, terrible contracts."},
+ {id:"mil",city:"Milwaukee",name:"Icebreakers",wins:82,rev:610,pay:298,other:222,mk:0,home:77,base:9.1,fair:9.6,park:"new",type:"good",why:"Steady, profitable and very cold. The safe choice."},
+ {id:"orl",city:"Orlando",name:"Moonshots",wins:92,rev:640,pay:315,other:235,mk:.009,home:78,base:9.2,fair:10.3,park:"old",type:"good",why:"A playoff team in a fast-growing city. Expect a bidding war."},
+ {id:"tor",city:"Toronto",name:"Lamplighters",wins:78,rev:740,pay:325,other:290,mk:.004,home:78,base:9.7,fair:10.2,park:"old",type:"good",why:"A giant market and a giant price. It could take all of Dot's money."}],
+ comps:[["Great Lakes Ironclads","13 wins, big market",740,7844],["Sacramento Goldpans","11 wins, new stadium",660,6666],["Richmond Foxhounds","8 wins",610,5795],["Hartford Clockmakers","6 wins",570,5073],["Tulsa Derricks","4 wins, old stadium",540,4536]],
+ ev:[["A lineman danced after a touchdown and went viral. Merch sales jumped.",{g:.012}],["Your quarterback missed six games with a bad thumb.",{w:-7}],["An undrafted rookie led the team in sacks.",{w:5,g:.005}],["A blizzard moved a home game to a Tuesday. Attendance was three dogs.",{g:-.01}],["You won a game on a 64-yard field goal, and the whole city bought hats.",{w:4,g:.01}]]}};
+const EV2=[["The economy slowed down, and fans bought fewer tickets.",{g:-.02}],["A pipe burst above the luxury suites. Repairs weren't cheap.",{cost:12}],["A quiet year. The mascot only fell over twice.",{}]];
+const RIVALS=[
+{n:"Crestline Partners",d:"Private equity firm",out:"“The numbers stopped working.”"},
+{n:"Rico Valdane",d:"Retired superstar",out:"“I love this game, but not that much.”"},
+{n:"The Okonjo family",d:"Real estate developers",out:"“We could build a whole neighborhood for that.”"},
+{n:"Pixelbarn",d:"Video game founder's fund",out:"“We'll just make a video game about it instead.”"},
+{n:"Judith Haverford",d:"Inherited a mattress empire",out:"“I'll sleep on it. Actually, no.”"}];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),r10=x=>Math.round(x/10)*10;
+const sp=s=>SP[s.sport],team=s=>sp(s).teams[s.team],scale=(s,x)=>Math.round(x*team(s).rev/280*sp(s).k);
+const capOf=(s,rev)=>Math.round(rev*sp(s).capX/10)*10,games=(s,w)=>s.sport=="fb"?clamp(Math.round(8.5+(w-81)*.16),0,17):w,rec=(s,w)=>games(s,w)+"-"+((s.sport=="fb"?17:162)-games(s,w));
+const BYID={};[BB,FB,FIN].forEach(S=>Object.values(S).flat().forEach(x=>BYID[x.id]=x));
+// Draws this run's ten questions, skipping ones from recent runs whenever it can.
+function drawPlan(s,seen,r){const t=team(s),B=sp(s).Q,used=new Set();
+ const pick=pool=>{const free=pool.filter(x=>!used.has(x.id)),age=x=>seen.lastIndexOf(x.id),old=Math.min(...free.map(age)),c=free.filter(x=>age(x)<0),l=c.length?c:free.filter(x=>age(x)==old),x=l[Math.floor(r()*l.length)];used.add(x.id);return x.id};
+ const big=r()<.5?1:2,sport=[pick([...B[t.type],...B.start])],money=[pick(FIN.start)];
+ for(let i=1;i<4;i++){sport.push(pick(i==big?B[t.park]:B.mid));money.push(pick(i==big?FIN.build:FIN.mid))}
+ sport.push(pick(B.late));money.push(pick(FIN.late));return{sport,money}}
+const qs=(s,i)=>BYID[s.plan.sport[i]],qm=(s,i)=>BYID[s.plan.money[i]];
+function newGame(seed,sport="bb"){const r=rng(seed);
+ const mk=SP[sport].teams.map(t=>{const fair=t.rev*t.fair,ids=RIVALS.map((_,i)=>[r(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]),ask=r10(fair*(.98+r()*.2));
+  return{ask,reserve:r10(ask*.94),open:r10(fair*.82),step:Math.max(20,r10(fair*.02)),riv:ids.map(id=>({id,max:fair*(.84+r()*.25),bid:0,out:false})),sold:null}});
+ return{v:3,seed,sport,step:"list",team:0,mk,val:SP[sport].mid,bid:0,debt:0,auc:null,plan:null,drift:-.2+r()*.5,luck:[...Array(5)].map(()=>({w:Math.round(r()*8-4),e:Math.floor(r()*8),x:r(),y:r(),r:-.015+r()*.035})),picks:[],fin:[]}}
+// One round of bidding: you bid, weaker rivals drop out, one of the rest answers.
+function bidRound(s,amount,jump){const m=s.mk[s.team],a=s.auc;a.high=amount;a.lead="me";a.mine=amount;a.n++;a.news=[];
+ for(const v of a.riv){if(v.out)continue;if(jump)v.max*=.985;if(v.max<a.high+m.step){v.out=true;a.news.push(v.id)}}
+ const live=a.riv.filter(v=>!v.out);
+ if(live.length){const v=live[a.n%live.length];v.bid=a.high+m.step*(a.n%3==2&&v.max>=a.high+2*m.step?2:1);a.high=v.bid;a.lead=v.id;return"live"}
+ return a.high>=m.reserve?"won":"counter"}
+function passResult(s){const m=s.mk[s.team],a=s.auc,all=(a?a.riv:m.riv).filter(v=>!v.out).sort((x,y)=>y.max-x.max);
+ if(!all.length||all[0].max<m.reserve)return{who:null,price:m.reserve};
+ const second=all[1]?all[1].max+m.step:0;return{who:all[0].id,price:r10(Math.max(a?a.high:m.open,m.reserve,Math.min(all[0].max,second)))}}
+function irrOf(f){if(f.reduce((a,b)=>a+b)<=f[0])return -1;let lo=-.99,hi=3;const npv=r=>f.reduce((a,c,i)=>a+c/(1+r)**i,0);for(let i=0;i<60;i++){const m=(lo+hi)/2;npv(m)>0?lo=m:hi=m}return(lo+hi)/2}
+// Replays every season from the player's choices. calm=true takes luck out of the latest season, for previews.
+function own(s,calm){const t=team(s),G=sp(s),evs=[...G.ev,...EV2],z8=()=>Array(9).fill(0),$=x=>scale(s,x||0);
+ let rev=t.rev,pay=t.pay,other=t.other,wins=t.wins,net=s.debt,m=0,rate=R.rate,float=0,keep=1,lw=z8(),lg=z8();const out=[],seen=new Set();
+ s.picks.forEach((k,i)=>{const c=qs(s,i).c[k],f=qm(s,i).c[s.fin[i]]||{},last=calm&&i==s.picks.length-1,L=last?{w:0,x:0,y:0,r:.0025}:s.luck[i],sum=key=>(c[key]||0)+(f[key]||0);
+  let e=s.luck[i].e;while(seen.has(e))e=(e+1)%evs.length;seen.add(e);const ev=last?["",{}]:evs[e];
+  let g=sum("g")+lg[i]+(ev[1].g||0),note="",dot=0,inn=0;
+  [c,f].forEach((x,n)=>{if(x.risk){const q=x.risk,hit=(n?L.y:L.x)<q.p;if(last)g+=q.p*q.hit[0]+(1-q.p)*q.miss[0];else{const a=hit?q.hit:q.miss;g+=a[0];lg[i+1]+=a[1];note+=`“${x.n}” ${hit?"paid off":"flopped"}. `}}
+   (x.later?.w||[]).forEach((v,j)=>lw[i+1+j]+=v);(x.later?.g||[]).forEach((v,j)=>lg[i+1+j]+=v)});
+  wins=Math.round(clamp(wins+(t.home-wins)*.15+sum("w")+lw[i]+L.w+(ev[1].w||0),35,112));
+  const r0=rev;rev=rev*(1.03+t.mk+clamp((wins-70)*.0008,-.03,.03)+g)+$(sum("rev"));
+  pay=pay*1.04+$(c.pay);other=other*1.03+$(c.other)+$(f.other);m+=sum("m");
+  let moved=0;if(f.rate){rate=f.rate;float=f.float||0}else if(float){const b=rate;rate=clamp(rate+L.r,.035,.12);moved=rate-b}
+  if(f.add)rate=Math.max(.03,rate+f.add);
+  const mult=clamp(t.base+((wins-68)*.012+m)*G.mx,G.lo*.8,G.hi*1.2);
+  if(f.inject){inn=$(f.inject);dot-=inn}
+  const owned=keep;if(f.stake){inn=Math.max(0,mult*rev-net)*f.stake*(1-f.disc);keep*=1-f.stake}
+  const int=Math.max(0,net-(f.inject?inn:0))*rate,once=$(c.cost)+$(f.cost)+$(ev[1].cost),onceIn=$(f.cash);
+  const cash=rev-pay-other-int-once+onceIn;net-=cash+inn;
+  let div=0;if(f.divi){div=clamp(capOf(s,rev)-net,0,$(f.divi));net+=div;dot+=div*keep}
+  let call=0;if(net>capOf(s,rev)){call=net-capOf(s,rev);net-=call;dot-=call}
+  out.push({wins,rev,g:rev/r0-1,pay,other,int,rate,moved,once,onceIn,cash,inn,inject:f.inject?inn:0,div,call,dot,net,keep,owned,mult,ev:ev[0],note,value:mult*rev})});return out}
+function sell(s){const t=team(s),G=sp(s),h=own(s),z=h[h.length-1],x=qm(s,4).c[s.fin[4]].sale||{},m0=s.bid/t.rev;
+ const m1=clamp(z.mult+((x.fix??s.drift)+(x.lo||0)+((x.hi||0)-(x.lo||0))*s.luck[4].y*(x.hi?1:0))*G.mx,G.lo*.8,G.hi*1.2);
+ const ev=m1*z.rev,prem=ev*(x.prem||0),price=ev+prem,fee=price*(x.fee||0),late=price*(x.late||0);
+ const eq=Math.max(0,price-fee-z.net),keep=z.keep,flows=[-(s.bid-s.debt),0,0,0,0,0];h.forEach((y,i)=>flows[i+1]+=y.dot);
+ const wait=Math.min(late,eq);flows[5]+=(eq-wait)*keep;if(wait)flows.push(0,wait*keep);
+ const inj=h.reduce((a,y)=>a+y.call+y.inject,0),put=s.bid-s.debt+inj,divs=h.reduce((a,y)=>a+y.div,0),divDot=h.reduce((a,y)=>a+y.div*y.keep,0),back=eq*keep+divDot;
+ return{h,m0,m1,price,fee,late:wait,net:z.net,keep,put,back,flows,moic:back/put,irr:irrOf(flows),gain:back-put,
+  growth:(z.rev-t.rev)*m0,multi:(m1-m0)*z.rev,cashMade:s.debt-z.net+divs-inj,shared:eq*keep+divDot-(ev-z.net)-divs}}
+// What an average owner would earn at this price: 150 games with random questions, choices and luck.
+function typical(sport,ti,price){const a=[];for(let k=0;k<150;k++){const s=newGame(k*977+3,sport),r=rng(k*31+7);s.team=ti;s.plan=drawPlan(s,[],r);s.bid=price;s.debt=clamp(Math.max(r10(price*.15),price-SP[sport].cash),0,1e9);s.picks=[0,0,0,0,0].map(()=>Math.floor(r()*3));s.fin=[0,0,0,0,0].map(()=>Math.floor(r()*3));a.push(sell(s).irr)}return a.sort((x,y)=>x-y)[75]}
+/*END*/
+/*LEARN*/
+// One popup per question or screen: [term, what it means, how it shows up in real life, ["could go well|could go wrong" for each option]]
+const LEARN={
+// Screens
+"s-value":["Revenue multiple","The price divided by yearly revenue. A team with $300M in revenue that sells for $1.5B went for 5x.","Bankers look up recent sales of similar companies, called comparables or “comps,” and use their multiples to price the next one. House prices work the same way: you check what the neighbors sold for."],
+"s-auction":["The winner's curse","In an auction, the person who wins is often the one who guessed too high.","Bankers help clients set a walk-away price before bidding starts, because it's easy to get carried away. Passing on a bad price is a real skill.",null,["Bid a little|You stay in without giving much away.|Rivals keep answering, and the price creeps up.","Jump the bid|Nervous rivals may quit sooner.|You could pay more than you needed to.","Pass|You keep your money for a better deal.|Someone else gets a team that might have paid off."]],
+"s-counter":["Reserve price","The lowest price a seller will accept, even if nobody else is bidding.","Sellers often keep this number secret. Once it comes out, the buyer has to decide whether the deal still makes sense, not whether they can “win.”",null,["Pay it|You get the team.|A higher starting price makes every later gain smaller.","Pass|You avoid overpaying.|You lose the time you spent on this deal."]],
+"s-finance":["Leverage","Using borrowed money to buy something. Dot's own money is called equity, and the rest is debt.","A mortgage is leverage. Put 20% down on a house that rises 10%, and your own money grows about 50% before costs. If the house falls 10%, you lose about half of what you put in.",null,["Borrow more|Dot invests less, so gains are bigger for each dollar she put in.|Losses are bigger too, and interest is due even in bad years.","Borrow less|The team is safer and keeps more of its cash.|Dot ties up more money, so her return is usually lower."]],
+"s-recap":["Cash flow","The money left after paying all the bills. Revenue is what comes in, and cash flow is what you keep.","Companies with huge sales can still go broke if the bills are bigger. Here, leftover cash pays down debt, and a shortfall adds to it. The value chart shows debt in red and the owners' share in teal."],
+"s-memo":["Investment memo","A short document that explains a deal: what you bought, why, how you paid, and how it went.","Bankers and investors write these constantly, because busy people need the whole story on a page or two. A good memo is honest about what went wrong, not just what went right."],
+"s-end":["MOIC and IRR","MOIC is how many times your money you got back. IRR is your yearly return, so it also counts how long you waited.","Doubling your money is a 2x MOIC either way. Do it in 3 years and that's about 26% a year. Take 10 years and it's only about 7%. Investors look at both numbers."],
+// Baseball
+"b-roster":["Rebuilding","Accepting some losses today so young, cheap players can win later.","Young players earn far less than stars for their first several years, so a team that develops them can win on a small payroll. Fans have to be patient, and not all of them are.",["Lower costs now and a much better team in two years.|Wins stay low at first, which slows ticket sales.","Quick wins bring fans back right away.|You pay those salaries every year, even if the stars slump.","Steady progress at a low price.|No single season looks exciting."]],
+"b-pick":["Present value vs. potential","Something useful today versus something bigger later. The longer you wait, the better the payoff has to be.","Most baseball draft picks spend years in the minor leagues, and plenty never make it. You plan to sell in five years, so a slow payoff has less time to help.",["He could become your best player.|You get nothing this season while you wait.","Helps soon and a bit later too.|He probably won't be a superstar.","The team improves today.|Payroll rises every year, and the future star plays for someone else."]],
+"b-aging":["Sunk cost","Money you've already committed and can't get back. It shouldn't drive what you do next.","Baseball contracts are usually guaranteed, so teams often pay part of a player's salary just to trade him away. It feels wasteful, but it can still be cheaper than keeping him.",["Pay once, then save a lot every year.|You'll lose more games this season.","The veterans might have one great year left.|You keep paying top prices for declining players.","Costs fall with little drama.|You save less than you could, and wins dip."]],
+"b-ace":["Buyout","Paying a lump sum now to get out of a bigger cost later.","Companies do this with office leases and executives, too. Divide the one-time cost by the yearly savings to see how long it takes to break even.",["After a year or two, the savings are all yours.|It's a big bill right now, and he might have recovered.","A healthy ace is a huge boost next year.|You pay full price while he sits out.","You get some use out of him and save a little.|You give up on the star you paid for."]],
+"b-push":["Opportunity cost","What you give up by choosing one thing over another.","Money spent on a star can't be spent on young players, and the reverse. A decent team feels this most, because every choice looks reasonable.",["More wins and fuller stands this year.|The salary comes back every season.","Cheap talent arrives for the next two years.|Little changes this season.","Payroll falls and profits rise.|Fewer wins can slow revenue and lower your sale price."]],
+"b-closer":["Selling high","Trading something while its price is at its peak.","Investors do this with stocks. It's hard because selling a star feels wrong while he's still great, and nobody knows exactly when the peak is.",["You save money and get young talent for later.|Close games slip away this year.","You keep winning the close ones.|Payroll goes up for someone who plays one inning a night.","Home runs are fun and sell tickets.|You barely win more games."]],
+"b-gm":["Human capital","The value of people's skill and experience. It doesn't show up on a balance sheet, but buyers care about it.","Hiring the right leader is an investment like any other: you pay now and hope for better decisions for years. Many teams now hire executives with math or finance backgrounds.",["Improvement builds every year as the data team settles in.|Year one may look ordinary.","Instant wins and excitement.|The big salary is a cost every year.","Free, and progress is steady.|It's the smallest upside of the three."]],
+"b-tv":["Guaranteed vs. risky revenue","A smaller sure thing against a bigger maybe.","Baseball teams have long depended on local TV deals, and many of those channels have struggled. To compare a gamble with a sure thing, multiply each outcome by its chance. That's called expected value.",["Solid growth you can count on.|You miss out if streaming takes off.","A hit beats the guaranteed deal over two years.|A flop leaves you with the cost and almost no growth.","The next owner can sign a better deal, so buyers pay more for the team.|You earn less while you own it."]],
+"b-star":["Asset retention","Paying to keep something valuable instead of letting it leave.","When a contract runs out, a baseball player can sign anywhere, and his old team may get very little back. Teams often trade stars early for that reason.",["Wins, ticket sales and buyer interest all rise.|You take on a big salary every year.","You save money and get a boost next season.|Fans are upset and you lose more this year.","You keep your money for now.|Buyers pay less for a team about to lose its star."]],
+"b-concert":["Diversification","Earning money in several ways, so one bad season doesn't sink you.","Stadiums sit empty most of the year. Concerts, tours and events bring in cash that doesn't depend on winning.",["A second business that grows for two years.|It costs money upfront, and the field gets worse.","A little extra money with no headaches.|You leave most of the opportunity behind.","Better field, a few more wins.|No new income at all."]],
+"b-uniform":["Brand equity","What a name or look is worth beyond the product itself.","New uniforms can sell a mountain of jerseys or get laughed at online. Brands test redesigns carefully because loyal customers can be hard to win back.",["A hit sells merchandise for two years.|Half the time, you paid to become a joke.","Nostalgia sells reliably.|It's a small gain.","Tradition has value to buyers.|No new sales this year."]],
+"b-deadline":["Short-term vs. long-term value","Improving this year's results versus building something that lasts.","Every summer, baseball teams split into buyers and sellers. Companies face the same pressure when they choose between this quarter's numbers and next year's growth.",["A playoff push brings wins and ticket sales.|The boost costs real money and mostly helps now.","You save money and get stronger next season.|This year gets worse.","Small gain, no cost.|You may finish three games out again."]],
+"b-academy":["Return on investment (ROI)","What you gain compared with what you spent.","Baseball teams run training academies abroad because signing and developing young players is much cheaper than paying established ones. The catch is that it takes years.",["A wave of cheap talent, and buyers like the pipeline.|No payoff this season, and you need time before you sell.","A smaller version at a lower price.|You share the best players, too.","Revenue rises right away.|Ads don't help you win later."]],
+"b-park":["Capital expenditure (capex)","Spending on big things that last for years, like buildings.","Many newer ballparks come with shops, apartments and offices next door, because those earn money even when there's no game. Big projects are usually paid for with debt.",["A nicer park earns more and sells for more.|It's a big bill that probably adds debt.","Three years of growth and the biggest jump in sale value.|The cost is huge, and you could hit your debt limit.","You keep your cash.|Buyers subtract future repairs from their offer."]],
+"b-downtown":["Public-private partnership","When a city and a private company build something together.","Cities like stadiums because they bring visitors. Many economists doubt they're worth large amounts of public money, so these deals can get political.",["Years of growth, and a team buyers want.|It's the most expensive option, and growth comes slowly at first.","A solid bump for much less money.|The park is still old when you sell.","No cost and no construction.|Buyers see a problem you didn't fix."]],
+"b-land":["Real estate development","Turning land into something that earns rent or sales.","Some teams now earn a large share of their money from buildings near the ballpark. Rent is steadier than ticket sales, so buyers like it.",["Three years of growth and a higher sale price.|It's expensive, and it may fill up your debt limit.","A quick, smaller win from your richest customers.|It doesn't add to your sale multiple.","You take no risk.|You get none of the growth, either."]],
+"b-roof":["Payback period","How long it takes for a project to earn back what it cost.","A roof costs a fortune, but it also lets a ballpark host events in any weather. Short payback periods are safer, especially if you plan to sell soon.",["Year-round events for three years, and a better sale price.|It takes a long time to earn back the cost.","A cheaper upgrade that pays back sooner.|Fans in the lower rows still get wet.","It costs almost nothing.|It adds almost nothing."]],
+"b-last":["Dressing up for sale","Improving how a business looks right before selling it.","Sellers cut costs or push sales in their final year. Smart buyers check whether those changes will last.",["More cash in your last season.|Fewer wins lower both growth and your sale multiple.","Winning at the right moment raises the price.|The cost is real even if the season disappoints.","Steady sales that are cheap to get.|It won't make the team better on the field."]],
+"b-legend":["Customer loyalty","How attached people are to you, beyond price and quality.","Farewell tours sell tickets and jerseys, even when the player is past his best. Loyalty can be worth more than wins for a season.",["Big ticket and merchandise sales.|You lose a few games.","Cheaper and better on the field.|Fans are angry, so revenue slips a little.","A bit of both with almost no cost.|No big boost anywhere."]],
+"b-prospect":["Team control","The years a team gets to keep a young player at a low salary.","Young players cost far less than free agents. Those cheap years are an asset, so the next owner will pay for them.",["Wins and ticket sales jump now.|You use up cheap years the buyer wanted.","Your sale multiple rises.|Fans wonder why he isn't playing.","The biggest win boost today.|Higher payroll, and the future star is gone."]],
+// Football
+"f-qb":["Rookie contract","A young player's first deal, which pays far less than a star earns.","A good quarterback on a rookie contract is the best bargain in football, because the savings can pay for the rest of the team. The hard part is that many rookies don't work out.",["Low pay and a much better team in two years.|Wins stay low while he learns.","Quick wins bring fans back right away.|You pay a big salary every year.","Steady progress, whoever is throwing.|No single season looks exciting."]],
+"f-pick":["Trading assets for options","Swapping one valuable thing for several smaller chances.","Draft picks are guesses. Trading down gives you more guesses, which lowers the risk that one miss ruins everything. Investors spread their money for the same reason.",["Helps right away and a bit later too.|One injury can wipe out the whole pick.","Lots of young talent over the next two years.|You get nothing this season.","The team improves today.|Payroll rises, and you lose the cheap young star."]],
+"f-cap":["Salary cap and dead money","The cap limits what a football team can spend on players. Dead money is what still counts for players who are gone.","Teams sometimes cut a player and keep paying for him on the books for another year or two. It hurts once, then frees up room.",["Pay once, then save a lot every year.|You'll lose more games this season.","The veterans might have one great year left.|You keep paying top prices for declining players.","Costs fall with little drama.|You save less than you could, and wins dip."]],
+"f-back":["Depreciation","Losing value over time with use.","Trucks wear out, and so do running backs, who often decline before 30. Smart buyers ask how many good years are left, not how good something used to be.",["After a year or two, the savings are all yours.|It's a big bill right now, and he might have recovered.","A healthy star is a big boost next year.|You pay full price while he sits out.","You get some use out of him and save a little.|You give up on the star you paid for."]],
+"f-push":["Diminishing returns","Each extra dollar helps a little less than the one before.","Going from bad to decent is often cheaper than going from decent to great. Good teams have to decide if that last step is worth the price.",["More wins and fuller stands this year.|The salary comes back every season.","Cheap talent arrives for the next two years.|Nothing changes this season.","Payroll falls and profits rise.|Fewer wins can slow revenue and lower your sale price."]],
+"f-corner":["Supply and demand","Things cost more when lots of people want them and there aren't many.","Great cornerbacks are rare, so several teams bidding at once pushes the price up. That's the best time to sell, and the hardest time to let go.",["You save money and get young talent for later.|The defense struggles this year.","The defense stays strong.|Payroll goes up every year.","Touchdowns are fun and sell tickets.|You barely win more games."]],
+"f-coach":["Key person risk","When a business depends heavily on one person.","In football, one coach can change a whole team. That's great until they leave, so buyers often ask what happens if the leader goes.",["Improvement builds as players learn the system.|Year one may look messy.","Instant wins and ticket sales.|The big salary is a cost every year.","Free, and progress is steady.|It's the smallest upside of the three."]],
+"f-abroad":["Market expansion","Selling what you already have to new customers.","Football leagues now play games overseas to reach new fans. Companies do the same when growth at home slows down.",["New fans add revenue for two years.|Travel costs money and a few wins.","A little extra money from one trip.|You don't build anything lasting.","Your home fans are happy, and you win more.|No new fans and no new income."]],
+"f-star":["Franchise tag","A rule that lets a football team keep a player for one more year at a high price.","The tag buys time, but it doesn't solve the problem. Many players hate it because they want the safety of a long contract.",["Wins, ticket sales and buyer interest all rise.|You take on a big salary every year.","You save money and get a boost next season.|Fans are upset and you lose more this year.","You keep him for now at a smaller raise.|Buyers pay less for a team about to lose its star."]],
+"f-series":["Expected value","Each possible result times its chance, added together. It tells you what a gamble is worth on average.","A 55% chance of a big win can beat a small sure thing, but only if you can handle losing. Behind-the-scenes sports shows have created lots of new fans, and a few embarrassing moments.",["A hit adds fans for two years.|A dud distracts the team and earns almost nothing.","Smaller, but reliable and under your control.|It won't become a worldwide hit.","The team stays focused and wins more.|No new fans or income."]],
+"f-science":["Preventive spending","Paying now to avoid bigger costs later.","Football players get hurt often, and an injured star still gets paid. Companies make the same choice with safety and maintenance.",["Better every year, and free agents notice.|It's the biggest cost, and the payoff takes time.","Some of the benefit for much less money.|A smaller boost in wins.","Marketing brings in a little revenue today.|Players get hurt as often as before."]],
+"f-deadline":["Short-term vs. long-term value","Improving this year's results versus building something that lasts.","Every fall, football teams decide whether to buy or sell. Companies face the same pressure when they choose between this quarter's numbers and next year's growth.",["A playoff push brings wins and ticket sales.|The boost costs real money and mostly helps now.","You save money and get stronger next season.|This year gets worse.","Small gain, no cost.|You may just miss the playoffs again."]],
+"f-uniform":["Brand equity","What a name or look is worth beyond the product itself.","A new helmet can sell a mountain of merchandise or get laughed at online. Brands test redesigns carefully because loyal customers can be hard to win back.",["A hit sells merchandise for two years.|Half the time, you paid to become a joke.","Nostalgia sells reliably.|It's a small gain.","Tradition has value to buyers.|No new sales this year."]],
+"f-stadium":["Capital expenditure (capex)","Spending on big things that last for years, like buildings.","Football teams play only a handful of home games, so owners want stadiums that also host concerts and big events. Big projects are usually paid for with debt.",["A nicer stadium earns more and sells for more.|It's a big bill that probably adds debt.","Three years of growth and the biggest jump in sale value.|The cost is huge, and you could hit your debt limit.","You keep your cash.|Buyers subtract future repairs from their offer."]],
+"f-suburb":["Negotiating leverage","Having another good option, so the other side has to offer more.","Teams often use one city's offer to get a better deal from another. It works in job offers and car buying, too.",["Years of growth, and a team buyers want.|It's the most expensive option, and growth comes slowly at first.","A solid bump for much less money.|The stadium is still old when you sell.","No cost and no construction.|Buyers see a problem you didn't fix."]],
+"f-land":["Asset utilization","How much you get out of something you already own.","A stadium used 25 days a year is like a restaurant open once a month. Shops and restaurants next door keep earning on the other days.",["Three years of growth and a higher sale price.|It's expensive, and it may fill up your debt limit.","A quick, smaller win from your richest customers.|It doesn't add to your sale multiple.","You take no risk.|You get none of the growth, either."]],
+"f-practice":["Dual-use asset","Something that serves two purposes, so two groups help pay for it.","Some teams open their practice campuses to youth leagues, clinics and the public. The fees help cover the cost of the building.",["More wins, plus three years of new income.|It takes a long time to earn back the cost.","Healthier players at a lower price.|It brings in no new money.","It costs almost nothing.|It adds almost nothing."]],
+"f-last":["Dressing up for sale","Improving how a business looks right before selling it.","Sellers cut costs or push sales in their final year. Smart buyers check whether those changes will last.",["More cash in your last season.|Fewer wins lower both growth and your sale multiple.","Winning at the right moment raises the price.|The cost is real even if the season disappoints.","Steady sales that are cheap to get.|It won't make the team better on the field."]],
+"f-host":["One-time vs. recurring revenue","Money you get once versus money that comes every year.","Real buyers usually pay a lot for recurring revenue and little for a one-time event. Hosting still helps by showing that your stadium can handle the biggest games.",["Revenue jumps, and buyers are impressed.|It's the most expensive option.","A cheaper event with a smaller boost.|Less attention from buyers.","A few more wins in your last season.|You skip an easy way to raise revenue."]],
+"f-legend":["Customer loyalty","How attached people are to you, beyond price and quality.","Fans buy tickets and jerseys to say goodbye, even when the player is past his best. Loyalty can be worth more than wins for a season.",["Big ticket and merchandise sales.|You lose a few games.","Cheaper and better on the field.|Fans are angry, so revenue slips a little.","A bit of both with almost no cost.|No big boost anywhere."]],
+// Money
+"m-terms":["Fixed vs. floating rate","A fixed interest rate never changes. A floating one moves with the economy.","Home loans come in both kinds. When rates jumped in 2022, people and companies with floating loans saw their payments climb. The more you owe, the more this matters.",["You know your costs for all five years.|You overpay if rates fall.","You start out paying less.|If rates climb, so does your bill, every year.","Less debt and a fair rate.|Dot has more money at stake, which can lower her return."]],
+"m-lenders":["Upfront fee vs. lower rate","Paying something today to pay less interest later.","Home buyers do this when they pay “points.” On $300M of debt, a rate that's 0.75 points lower saves about $2.3M a year. It's worth it if the savings add up to more than the fee.",["A low, steady rate. Great if you owe a lot.|The fee is wasted if you have little debt.","No fee and no surprises.|The highest starting rate of the three.","The cheapest way to start.|The rate can rise every year."]],
+"m-cushion":["Liquidity","Having enough cash on hand to handle surprises.","Profitable businesses still fail when a bill comes due and the cash isn't there. But cash sitting around doesn't earn much, so owners don't want too much of it.",["Less debt and less interest.|Dot invests more, so the same profit is a smaller return.","You save money every year.|Weaker scouting costs you wins.","Dot keeps her money free.|A bad year could force her to add cash in a hurry."]],
+"m-naming":["Recurring revenue","Money that comes in every year. Buyers pay for it many times over.","Most big stadiums are named after a company. If teams sell for 5x revenue, an extra $1M a year can add about $5M to the sale price.",["Steady income that also lifts your sale price.|You wait years to collect it all.","Cash today to cut debt or pay for a project.|Nothing left to help your sale price.","Happy fans and a higher multiple.|You turn down a real check."]],
+"m-bank":["Dividend recap","Borrowing money to pay the owners before they sell.","Private equity firms do this a lot. Getting paid sooner raises the IRR, but it also loads the company with debt, which has hurt some of them badly.",["Dot gets cash early, which helps her yearly return.|More debt and interest, with less room for bad luck.","Lower interest every year for a small fee.|Not worth much if you have little debt.","No cost and no new risk.|You miss a chance to save or get paid early."]],
+"m-suites":["Time value of money","A dollar today is worth more than a dollar later, because you can use it now.","Companies often sell future income for cash today. It's a fair trade only if the discount is small enough.",["Cash now to pay down debt.|Lower revenue every year, which also cuts your sale price.","Revenue grows, and so does your sale price.|No big check today.","The biggest revenue boost.|You pay to build it first."]],
+"m-tickets":["Price elasticity","How much people cut back when the price goes up.","Diehard fans keep buying, so demand is inelastic at first. Over time some find other things to do. Airlines and concerts change prices by date for the same reason.",["More money right away.|Some fans leave, and growth slips next year.","You charge more when demand is high.|Setting it up costs money.","Loyalty pays off next year, and buyers like it.|No extra revenue this season."]],
+"m-lease":["Sale-leaseback","Selling a building, then renting it from the new owner.","Stores and restaurant chains do this to turn buildings into cash. It works a lot like a loan, where the rent is the interest.",["A big check today to cut debt.|Rent every year, and buyers like owning better than renting.","Extra income every year, which lifts your sale price.|You pay a lot upfront.","Simple, and nothing changes.|No new cash or income."]],
+"m-merch":["Vertical integration","Buying a company that supplies you, so you keep its profit.","Some coffee chains own farms, and some streaming services own film studios. You gain control, but you also take on a business you may not know how to run.",["A hit adds a lot of revenue.|About a third of the time, it mostly flops.","Steady yearly income with no risk.|The T-shirt company keeps most of the profit.","Buyers like a simple business.|No new income."]],
+"m-founder":["Dilution","Owning a smaller slice because someone else bought in.","Startup founders give up shares to raise money. It works out if the cash helps the whole pie grow enough to make up for the smaller slice.",["He overpays, and the cash cuts your debt.|He gets 10% of every future dollar.","Income every year, and Dot keeps her shares.|Much less cash today.","Dot keeps all the upside she has.|No help with debt or projects."]],
+"m-pay":["Debt vs. equity financing","Two ways to raise money: borrow it, or sell part of what you own.","Every growing company faces this. Lenders want to be paid back no matter what. Partners don't, but they share everything if it goes well.",["Dot keeps all the growth.|Interest every year, and you could hit the debt limit.","Much less debt and lower interest later.|Dot gives up a fifth of the sale price, which hurts most if you succeed.","Less debt without a new partner.|Dot's profit has to cover a bigger investment."]],
+"m-city":["Municipal bonds","Loans made to a city. Investors often don't pay tax on the interest, so they accept a lower rate.","Many stadiums have been built with help like this. Fans and owners tend to like it. Critics say taxpayers carry the cost.",["Cash today toward your project.|A yearly bill for as long as you own the team.","Lower interest for every year that's left.|Fees now, and it only helps if you have debt.","Buyers pay more for a deal with no strings.|You pay for everything yourself."]],
+"m-license":["Seat license","A one-time fee for the right to buy season tickets.","Many football teams have sold these to help pay for new stadiums. It raises money without debt, but it asks the most from your most loyal fans.",["A lot of cash with no interest.|Some fans quit, which lowers revenue and your sale price.","Some cash, and few people are upset.|It covers only part of a big project.","Happy fans spend more.|You find the money somewhere else."]],
+"m-sale":["Sell-side banker","The banker a seller hires to find buyers and run the sale.","This is a big part of investment banking. An auction can push the price up, but it costs a fee and takes time. Some sellers prefer one quiet, certain deal.",["Competition often raises the price.|The fee is due either way, and bidders may not show up.","No fee and no surprises.|You'll never know if someone would have paid more.","A higher total price.|The late money lowers your yearly return."]],
+"m-offers":["Certainty of closing","How likely a deal is to actually finish.","The highest offer isn't always the best. Deals fall apart when buyers can't get financing or approval, so sellers often take a little less from someone they trust to finish.",["The price is locked in.|You give up a small discount.","It could be the best price of all.|It could also be the worst.","The highest sure price on paper.|You wait two years for 40% of it, which lowers your IRR."]],
+"m-prep":["Due diligence","The careful checking a buyer does before paying.","Buyers hire accountants and lawyers to look for problems. Anything they find, or can't explain, becomes a reason to offer less.",["Clean books make buyers more confident.|The audit costs money for a small gain.","More interested buyers can mean a much better price.|You pay for the tour even if it doesn't work.","No cost.|Buyers may find surprises and lower their offers."]]};
+/*ENDLEARN*/
+{
+const $=q=>document.querySelector(q),app=$("#app"),hero=$("#hero");
+const M=x=>Math.abs(x)<.5?"$0":(x<-.5?"−":"")+(Math.abs(x)>=999.5?"$"+(Math.abs(x)/1000).toFixed(2)+"B":"$"+Math.round(Math.abs(x))+"M"),P=x=>(x<-.0005?"−":"")+Math.abs(x*100).toFixed(1)+"%",X=x=>x.toFixed(2)+"x";
+const rows=a=>`<dl class="rows">${a.filter(Boolean).map(([k,v,c])=>`<div class="${c||""}"><dt>${k}</dt><dd class="${String(v)[0]=="−"?"neg":""}">${v}</dd></div>`).join("")}</dl>`;
+const tip=(q,a)=>`<details><summary>${q}</summary><p>${a}</p></details>`,full=t=>t.city+" "+t.name,_=0;
+let seen=[];try{seen=JSON.parse(localStorage.getItem("btt-seen"))||[]}catch{}
+const seed=()=>Date.now()&0x7fffffff;let s=newGame(seed()),t=team(s);s.step="sport";
+const newQuestions=()=>{s.picks=[];s.fin=[];s.plan=drawPlan(s,seen,Math.random);seen=[...seen,...s.plan.sport,...s.plan.money].slice(-120);try{localStorage.setItem("btt-seen",JSON.stringify(seen))}catch{}};
+const words=x=>x.replace(/\{(\d+)\}/g,(_,n)=>M(scale(s,+n)));
+window.claude?.hot?.snapshot(()=>({s,seen,tips}));
+const pre=()=>["list","value","auction","counter","passed","finance"].includes(s.step);
+function board(){const h=s.step=="list"||s.step=="sport"?[]:own(s),z=h[h.length-1];
+ const v=s.step=="sport"?[["Sports",2],["Teams",12],["Questions",Object.keys(BYID).length]]:s.step=="list"?[["Teams for sale",s.mk.filter(m=>!m.sold).length],["Dot's cash",M(sp(s).cash)],["Goal","10% a year"]]:z&&s.fin.length==s.picks.length?[["Season","Year "+h.length],["Record",rec(s,z.wins)],["Revenue",M(z.rev)],[z.net<0?"Savings":"Debt",M(Math.abs(z.net))]]:h.length>1||s.picks.length>1?(y=>[["Season","Year "+s.picks.length],["Record",rec(s,y.wins)],["Revenue",M(y.rev)],[y.net<0?"Savings":"Debt",M(Math.abs(y.net))]])(h[h.length-2]):[["Season",pre()?"Pre-deal":"Year 1"],["Record",rec(s,t.wins)],["Revenue",M(t.rev)],pre()?["Asking",M(s.mk[s.team].ask)]:["Debt",M(s.debt)]];
+ $("#board").style.gridTemplateColumns=`repeat(${v.length},minmax(0,1fr))`;$("#board").innerHTML=v.map(([k,x])=>`<div><b>${x}</b>${k}</div>`).join("")}
+const go=st=>{s.step=st;draw();const h=app.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true});$("#board").scrollIntoView({block:"start"})};
+const on=(id,f)=>$(id).addEventListener("click",f);
+const limit=()=>sp(s).cash+capOf(s,t.rev);
+const chart=(h,start)=>{const a=[["Bought",s.bid,s.debt],...h.map((y,i)=>["Year "+(i+1),y.value,y.net])],mx=Math.max(...a.map(x=>x[1]));return`<div>${a.map(([n,v,d])=>`<div class="bar val"><span>${n}</span><em><i class="d" style="width:${Math.max(0,d)/mx*100}%"></i><i style="width:${Math.max(0,v-Math.max(0,d))/mx*100}%"></i></em><b>${M(v)}</b></div>`).join("")}<p class="key"><i class="d"></i>Debt <i></i>What the owners hold</p></div>`};
+let tips={on:true,shown:[],terms:[]};try{tips={...tips,...JSON.parse(localStorage.getItem("btt-tips")||"{}")}}catch{}
+const keepTips=()=>{try{localStorage.setItem("btt-tips",JSON.stringify(tips))}catch{}};
+const pop=$("#pop"),TERMS=new Set(Object.values(LEARN).map(x=>x[0])).size;
+function tools(){const n=tips.terms.length;$("#book").textContent=`My playbook: ${n} of ${TERMS} terms`;$("#tipsw").textContent=tips.on?"Turn popups off":"Turn popups on"}
+function openPop(body,foot){$("#pbody").innerHTML=body;$("#pfoot").innerHTML=foot;if(!pop.open)pop.showModal();$("#pbody").scrollTop=0;const c=$("#pclose");c.addEventListener("click",()=>pop.close());c.focus({preventScroll:true})}
+// Shows the popup for a question or screen. auto=true means the game opened it, so it appears only once and only if popups are on.
+function learn(id,auto){const x=LEARN[id];if(!x||(auto&&(!tips.on||tips.shown.includes(id))))return;
+ if(!tips.shown.includes(id))tips.shown.push(id);if(!tips.terms.includes(x[0]))tips.terms.push(x[0]);keepTips();tools();
+ const y=BYID[id],outs=x[4]?x[4].map(o=>o.split("|")):(x[3]||[]).map((o,k)=>[y.c[k].n,...o.split("|")]);
+ openPop(`${y?`<p class="ctx">${y.t}</p>`:""}<h2 id="ph">${x[0]}</h2><p>${x[1]}</p><p><b>In real life:</b> ${x[2]}</p>${outs.length?`<h3>What could happen</h3>${outs.map(([n,a,b])=>`<div class="what"><b>${n}</b><p><i aria-label="Could go well">+</i>${a}</p><p><i class="no" aria-label="Could go wrong">−</i>${b}</p></div>`).join("")}`:""}`,
+ `<button class="go" id="pclose">${y?"See choices":"Got it"}</button>${tips.on?`<button class="ask" id="poff">Turn popups off</button>`:""}`);
+ if(tips.on)on("#poff",()=>{tips.on=false;keepTips();tools();pop.close()})}
+const ask=id=>`<button class="ask" id="ask" data-id="${id}">Explain this: ${LEARN[id][0]}</button>`;
+pop.addEventListener("click",e=>{if(e.target==pop)pop.close()});
+$("#tipsw").addEventListener("click",()=>{tips.on=!tips.on;keepTips();tools()});
+$("#book").addEventListener("click",()=>{const done=new Set(),list=Object.values(LEARN).filter(x=>tips.terms.includes(x[0])&&!done.has(x[0])&&done.add(x[0])).sort((a,b)=>a[0].localeCompare(b[0]));
+ openPop(`<h2 id="ph">My playbook</h2><p>${list.length?"Every term you've come across so far.":"It's empty for now. Terms land here as you meet them in the game."}</p>${list.map(x=>`<div class="what"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}`,`<button class="go" id="pclose">Back to the game</button>`)});
+const ART={bb:'<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="36" fill="#fff6ef" stroke="#0d3b40" stroke-width="4"/><path fill="none" stroke="#b8321f" stroke-width="4" d="M38 17q20 28 0 56M82 17q-20 28 0 56"/><path stroke="#b8321f" stroke-width="3" d="M40 30l10-4M43 42h10M43 52l10 3M80 30l-10-4M77 42H67M77 52l-10 3"/></svg>',fb:'<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#8a4f24" stroke="#0d3b40" stroke-width="4" d="M8 45Q60-18 112 45 60 108 8 45z"/><path stroke="#fff6ef" stroke-width="5" d="M40 45h40M46 37v16M55 37v16M65 37v16M74 37v16M24 29q8 16 0 32M96 29q-8 16 0 32"/></svg>'};
+const gradeOf=x=>x>=.15?"A+":x>=.12?"A":x>=.1?"A−":x>=.07?"B":x>=.03?"C":x>=0?"D":"F";
+const callsOf=()=>{const calls=[];[["picks",qs],["fin",qm]].forEach(([key,Q])=>[0,1,2,3,4].forEach(i=>{const y=Q(s,i);const o=y.c.map((c,k)=>{const a=[...s[key]];a[i]=k;return sell({...s,[key]:a}).irr}),k=s[key][i],b=o.indexOf(Math.max(...o)),second=Math.max(...o.filter((_,j)=>j!=k));calls.push({i,key,n:y.c[k].n,d:o[k]-(b==k?second:o[b]),b:y.c[b].n})}));calls.sort((a,b)=>a.i-b.i||(a.key=="fin")-(b.key=="fin"));return calls};
+const drivers=r=>[["Revenue growth",r.growth],["Change in multiple",r.multi],["Cash the team made",r.cashMade],["Fees and partners",r.shared]];
+// Dot's questions. Each has a prompt, a hint, a reason, and answers with the right one first. Built from this run's own numbers.
+function dotPool(){const r=sell(s),c=[...callsOf()].sort((x,y)=>y.d-x.d),z=r.h[4],val=t.rev*s.val,over=s.bid-val,d=drivers(r).slice(0,3).sort((x,y)=>y[1]-x[1]),pct=Math.round((r.moic-1)*100),run=[],deal=[],idea=[];
+ const best=c[0],worst=c[9],nm=x=>x.n+" (year "+(x.i+1)+")";
+ if(best.d>.004&&best.d-c[1].d>.001)run.push({id:"best",q:"Which of our choices helped me the most?",a:[nm(best),nm(c[8]),nm(c[6])],hint:"Think back to the longest teal bar under “Which decisions mattered.”",why:`It added about ${(best.d*100).toFixed(1)} points to my yearly return compared with the next best option.`});
+ if(worst.d<-.004&&c[8].d-worst.d>.001)run.push({id:"worst",q:"Be honest. Which choice cost me the most?",a:[nm(worst),nm(c[0]),nm(c[2])],hint:"Think back to the longest red bar under “Which decisions mattered.”",why:`It cost about ${Math.abs(worst.d*100).toFixed(1)} points a year. “${worst.b}” would have done better.`});
+ if(d[0][1]>0&&d[0][1]>d[1][1]*1.25)run.push({id:"driver",q:"Where did most of my money come from?",a:d.map(x=>({"Revenue growth":"The team brought in more revenue","Change in multiple":"Buyers paid a higher multiple","Cash the team made":"The team's yearly cash and lower debt"})[x[0]]),hint:`You bought at ${X(r.m0)} revenue and sold at ${X(r.m1)}. Revenue went from ${M(t.rev)} to ${M(z.rev)}.`,why:`That was worth about ${M(d[0][1])}, more than anything else.`});
+ if(Math.abs(over)>15)deal.push({id:"over",q:`You told me this team was worth ${M(val)}. Did we pay more than that?`,a:over>0?[`Yes, about ${M(over)} more`,"No, we paid less",`We paid exactly ${M(val)}`]:[`No, we paid about ${M(-over)} less`,"Yes, we paid more",`We paid exactly ${M(val)}`],hint:`The final price was ${M(s.bid)}.`,why:over>0?"Going over your own number isn't always wrong, but you need a good reason.":"Buying below your own estimate gives you room for mistakes."});
+ if(s.debt>0)deal.push({id:"debt",q:`Why did we borrow ${M(s.debt)} when I have plenty of cash?`,a:["So you put in less, which makes gains bigger for each dollar","So the team would win more games","So we wouldn't have to pay interest"],hint:"Borrowed money and Dot's own money both went toward the price.",why:"That's leverage. It works in reverse too: if the team had lost value, my loss would have been bigger."});
+ deal.push({id:"mult",q:`You said we paid ${X(r.m0)} revenue. What does that mean?`,a:[`The price was ${X(r.m0)} the team's yearly revenue`,`Revenue will grow ${X(r.m0)}`,`I'll get ${X(r.m0)} my money back`],hint:`${M(s.bid)} divided by ${M(t.rev)}.`,why:`${M(t.rev)} of revenue times ${X(r.m0)} is the ${M(s.bid)} we paid.`});
+ if(r.keep<1)deal.push({id:"stake",q:"Why didn't I get all the money from the sale?",a:[`You sold part of the team, so you owned ${Math.round(r.keep*100)}%`,"The league keeps part of every sale","The players get a share"],hint:"Think about who joined as an owner along the way.",why:"Partners bring cash when you need it, and then they share the profit."});
+ else if(z.net>20)deal.push({id:"payoff",q:`We sold for ${M(r.price)}. Why didn't I get all of it?`,a:["The team's debt gets paid back first","The rival bidders get a share","The money goes to next year's payroll"],hint:`The team still owed ${M(z.net)} when we sold.`,why:"Lenders always get paid before owners do."});
+ if(Math.abs(r.irr-.1)>.001)idea.push({id:"goal",q:"I asked for 10% a year. Did I get it?",a:r.irr>=.1?[`Yes. The IRR was ${P(r.irr)}`,`No. The IRR was ${P(r.irr)}`,"There's no way to tell"]:[`No. The IRR was ${P(r.irr)}`,`Yes. The IRR was ${P(r.irr)}`,"There's no way to tell"],hint:"IRR is the yearly return, so compare it to 10%.",why:"IRR is the number to use for a yearly goal, because it counts how long my money was tied up."});
+ if(r.moic>1.02)idea.push({id:"moic",q:`What does a ${X(r.moic)} MOIC mean for me?`,a:[`You got back $${r.moic.toFixed(2)} for every $1 you put in`,`You earned ${pct}% every year`,`The team won ${pct}% of its games`],hint:"MOIC stands for multiple on invested capital.",why:`I put in ${M(r.put)} and got back ${M(r.back)}.`});
+ idea.push({id:"wins",q:"Why did winning in our last season matter so much?",a:["Buyers pay a higher multiple for a winning team","Winning teams don't have to pay taxes","The league pays back our debt"],hint:"Think about what buyers look at right before a sale.",why:`We finished ${rec(s,z.wins)}, and buyers used that to judge what comes next.`});
+ if(r.late>0)idea.unshift({id:"late",q:`The buyer is paying ${M(r.late)} two years late. Why should I care?`,a:["Waiting lowers your yearly return","It makes the team lose games","It raises our ticket prices"],hint:"Would you rather have $100 today or in two years?",why:"Money today can be invested right away. That's called the time value of money."});
+ return[run,deal,idea]}
+function dotSet(){if(s.dot)return;const k=rng(seed()),groups=dotPool(),all=[];groups.forEach(g=>{const o=g.map(x=>[k(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(o[0])all.push(o[0])});
+ const rest=groups.flat().filter(x=>!all.includes(x));while(all.length<3)all.push(rest.splice(Math.floor(k()*rest.length),1)[0]);
+ s.dot={i:0,pick:null,right:0,qs:all.map(x=>({...x,o:x.a.map((v,i)=>[k(),i]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}))}}
+// Everything in the deal memo, as plain data. The screen, the copied text and the PDF all use it.
+function memo(){const r=sell(s),z=r.h[4],c=callsOf(),val=t.rev*s.val,over=s.bid-val,sorted=[...c].sort((x,y)=>y.d-x.d),risks=[],d=drivers(r).filter(x=>Math.abs(x[1])>.5),top=[...d].sort((a,b)=>b[1]-a[1])[0],eq=s.bid-s.debt,peak=r.h.reduce((a,y)=>y.net/y.value>a.v?{v:y.net/y.value,y}:a,{v:s.debt/s.bid,y:null}),calls=r.h.reduce((a,y)=>a+y.call,0),low=Math.min(...r.h.map(y=>y.cash));
+ if(calls>.5)risks.push(`The team hit its debt limit, and Dot had to add ${M(calls)} in emergency cash.`);
+ if(over>15)risks.push(`We paid ${M(over)} more than our own valuation, which left less room for error.`);
+ if(r.late>.5)risks.push(`${M(r.late)} of the sale price arrives two years late, so Dot depends on the buyer to pay.`);
+ if(s.plan.money[0]=="m-terms"&&s.fin[0]==1||s.plan.money[0]=="m-lenders"&&s.fin[0]==2)risks.push("The loan had a floating rate, so higher interest rates would have cost the team more.");
+ if(low<-.5)risks.push(`The team spent more than it made in at least one season. The biggest shortfall was ${M(-low)}.`);
+ if(peak.v>.1)risks.push(`At its peak, debt was ${Math.round(peak.v*100)}% of the team's estimated value.`);
+ risks.push("Results depend heavily on winning, and nobody can fully control that.","The final price depends on what buyers are willing to pay that year.");
+ const worst=sorted[9],best=sorted[0],hit=r.irr>=.1;
+ return{title:full(t),sport:sp(s).name.toLowerCase(),grade:gradeOf(r.irr),r,
+ line:`Dot Marlowe bought the ${full(t)} for ${M(s.bid)} and sold five years later for ${M(r.price)}. She got back ${X(r.moic)} her money, or ${P(r.irr)} a year, which ${hit?"beat":"fell short of"} her 10% goal.`,
+ facts:[["Purchase price",`${M(s.bid)} (${X(r.m0)})`],["Sale price",`${M(r.price)} (${X(r.price/z.rev)})`],["Dot put in",M(r.put)],["Dot got back",M(r.back)],["MOIC",X(r.moic)],["IRR",P(r.irr)]],
+ why:`${t.why} The team went ${rec(s,t.wins)} on ${M(t.rev)} in revenue. We valued it at ${s.val.toFixed(1)}x revenue, or ${M(val)}, based on recent sales of similar teams. ${Math.abs(over)<=15?"The price was right around our valuation.":over>0?`We paid ${M(over)} more than that to win the auction.`:`We won it for ${M(-over)} less than that.`}`,
+ pay:`Dot put in ${M(eq)} (${Math.round(eq/s.bid*100)}%) and the team borrowed ${M(s.debt)} (${100-Math.round(eq/s.bid*100)}%).${r.put>eq+.5?` She added ${M(r.put-eq)} later.`:""}${r.keep<1?` New partners bought in along the way, so Dot owned ${Math.round(r.keep*100)}% at the sale.`:""}`,
+ years:[0,1,2,3,4].map(i=>[`Year ${i+1}`,rec(s,r.h[i].wins),qs(s,i).c[s.picks[i]].n,qm(s,i).c[s.fin[i]].n]),
+ drv:d,drvLine:top[1]>0?`The biggest driver was ${top[0].toLowerCase()}, worth ${M(top[1])}.${best.d>.003?` Our best call was “${best.n}” in year ${best.i+1}.`:""}`:"Nothing added value in this deal.",
+ risks:risks.slice(0,3),next:worst.d<-.003?`In year ${worst.i+1}, choose “${worst.b}” instead of “${worst.n}.” With the same luck, that would have added about ${Math.abs(worst.d*100).toFixed(1)} points a year.`:"Very little. Nearly every choice was the best one available, so the biggest gains would come from paying a lower price."}}
+const memoText=(m,who)=>[`DEAL MEMO: ${m.title}`,`To: Dot Marlowe`,who&&`From: ${who}`,"",m.line,"",...m.facts.map(f=>`${f[0]}: ${f[1]}`),"","Why we bought it",m.why,"","How we paid",m.pay,"","What we did",...m.years.map(y=>`${y[0]} (${y[1]}): ${y[2]}; ${y[3]}`),"","Where the result came from",m.drvLine,...m.drv.map(d=>`${d[0]}: ${M(d[1])}`),"","Main risks",...m.risks.map(x=>"- "+x),"","What we'd do differently",m.next,"","Made in Buy the Team, a simulation with invented teams."].filter(x=>x!==false&&x!==undefined&&x!=="" || x==="").join("\n");
+// One-page PDF. jsPDF loads only when a memo is opened.
+let saver=null,pdfLib=null;const wantPdf=()=>{pdfLib??=new Promise((ok,no)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=no;document.head.append(x)});return pdfLib};
+function memoPdf(m,who,day){const d=new jspdf.jsPDF({unit:"pt",format:"letter"}),L=54,W=504,fix=x=>String(x).replace(/−/g,"-").replace(/[“”]/g,'"').replace(/[’‘]/g,"'").replace(/…/g,"...");let y=58;
+ const put=(x,o={})=>{d.setFont("helvetica",o.b?"bold":"normal");d.setFontSize(o.s||10);d.setTextColor(o.c||"#0d3b40");const l=d.splitTextToSize(fix(x),o.w||W);d.text(l,o.x||L,y);if(!o.hold)y+=l.length*(o.s||10)*1.32;return l.length},head=x=>{y+=8;put(x,{b:1,s:11.5,c:"#b8321f"});y+=1};
+ d.setFillColor("#0d3b40");d.rect(0,0,612,10,"F");put("Deal memo: "+m.title,{b:1,s:19});put(`To: Dot Marlowe${who?"    From: "+who:""}    ${day}`,{s:9.5});y+=4;put(m.line,{s:11,b:1});y+=6;
+ const top=y;m.facts.forEach((f,i)=>{const x=L+(i%3)*(W/3);y=top+Math.floor(i/3)*34+8;put(f[0],{s:8.5,x,hold:1});y+=14;put(f[1],{b:1,s:13,x,hold:1})});y=top+80;
+ head("Why we bought it");put(m.why);head("How we paid");put(m.pay);head("What we did");
+ m.years.forEach(r=>{const a=y;put(r[0],{b:1,s:9.5,hold:1});put(r[1],{s:9.5,x:L+48,hold:1});const n=put(r[2],{s:9.5,x:L+104,w:190,hold:1}),k=put(r[3],{s:9.5,x:L+308,w:196,hold:1});y=a+Math.max(n,k)*12.6+2});
+ head("Where the result came from");put(m.drvLine);y+=2;const mx=Math.max(...m.drv.map(v=>Math.abs(v[1])));m.drv.forEach(v=>{put(v[0],{s:9.5,hold:1});d.setFillColor(v[1]<0?"#b8321f":"#0d3b40");d.rect(L+130,y-8,Math.max(1,Math.abs(v[1])/mx*270),9,"F");put(M(v[1]),{b:1,s:9.5,x:L+412,hold:1});y+=14});
+ head("Main risks");m.risks.forEach(x=>put("•  "+x));head("What we'd do differently");put(m.next);
+ y=760;put("Made in Buy the Team, a simulation with invented teams and numbers.",{s:8,c:"#49686a"});return d.output("blob")}
+const V={
+sport(){app.innerHTML=`<h2>Pick your sport</h2><p>You're an investment banker, and your client is a billionaire who wants to own a team. Value it, win the bidding, run it for five seasons and sell it for a profit.</p>
+<div class="sports">${["bb","fb"].map(k=>`<button id="sp-${k}">${ART[k]}<strong>${SP[k].name}</strong><span>${k=="bb"?"Cheaper teams, and payroll swings a lot":"Bigger prices, and each game counts more"}</span></button>`).join("")}</div>`;
+ ["bb","fb"].forEach(k=>on("#sp-"+k,()=>{s=newGame(seed(),k);go("list")}))},
+list(){const left=s.mk.filter(m=>!m.sold).length;app.innerHTML=`<h2>${left==6?"Six teams, one billionaire":left>1?left+" teams left":left?"One team left":"Every team is gone"}</h2>
+<p>${left?`You're the investment banker for Dot Marlowe, who made her fortune in refrigerated trucks. She has ${M(sp(s).cash)} to invest and wants to earn <b>10% a year</b> over five seasons. Pick a team to chase. If the price gets silly, walk away and try another.`:"You passed on every team. Sometimes that's discipline, but Dot is getting restless."}</p>
+<div class="teams">${sp(s).teams.map((q,i)=>{const m=s.mk[i],op=q.rev-q.pay-q.other;return`<button id="team${i}" ${m.sold?"disabled":""}><strong>${full(q)}</strong><span>${m.sold?m.sold:q.why}</span><span class="nums"><b>${rec(s,q.wins)}<small>Record</small></b><b>${M(q.rev)}<small>Revenue</small></b><b class="${op<0?"neg":""}">${M(op)}<small>Profit</small></b><b>${M(m.ask)}<small>Asking</small></b></span></button>`}).join("")}</div>
+${left?"":`<button class="go" id="next">Start over</button>`}<button class="alt" id="swap">Switch sports</button>`;
+ on("#swap",()=>go("sport"));sp(s).teams.forEach((q,i)=>on("#team"+i,()=>{s.team=i;s.val=sp(s).mid;s.plan=null;s.auc=null;s.picks=[];s.fin=[];go("value")}));if(!left)on("#next",fresh)},
+value(){const m=s.mk[s.team];app.innerHTML=`<h2>What are the ${t.name} worth?</h2><p>${t.why} The sellers want <b>${M(m.ask)}</b>, or ${X(m.ask/t.rev)} revenue. Decide what you think before the bidding starts.</p>
+<div class="two"><div><h3>Last year's finances</h3>${rows([["Revenue",M(t.rev)],["Player payroll",M(-t.pay)],["Everything else",M(-t.other)],["Operating profit",M(t.rev-t.pay-t.other),"tot"]])}</div>
+<div><h3>What similar teams sold for</h3>${sp(s).comps.map(([n,d,r,p])=>`<div class="bar"><span>${n}<small>${d}</small></span><i style="width:${p/r/sp(s).hi*94}%"></i><b>${(p/r).toFixed(1)}x</b></div>`).join("")}<div class="bar me"><span><b>${full(t)}</b><small>${games(s,t.wins)} wins, ${t.park} ${sp(s).park}</small></span><i id="mine"></i><b id="mineX"></b></div></div></div>
+<label for="mult">Your multiple<output id="mo"></output><input type="range" id="mult" min="${sp(s).lo}" max="${sp(s).hi}" step="0.1" value="${s.val}"></label>
+<p class="say" id="worth" aria-live="polite"></p>${ask("s-value")}
+<div class="btns"><button class="go" id="next">Enter the bidding</button><button class="alt" id="back">Back to the teams</button></div>`;
+ const f=()=>{s.val=+$("#mult").value;const v=t.rev*s.val,d=m.ask-v;$("#mo").textContent=$("#mineX").textContent=s.val.toFixed(1)+"x";$("#mine").style.width=s.val/sp(s).hi*94+"%";$("#worth").textContent=`${M(t.rev)} × ${s.val.toFixed(1)} = ${M(v)}. `+(Math.abs(d)<15?"That's right at the asking price.":d>0?`The sellers want ${M(d)} more than that.`:`That's ${M(-d)} above the asking price.`)};
+ $("#mult").addEventListener("input",f);f();on("#back",()=>go("list"));
+ on("#next",()=>{s.auc={high:m.open,lead:null,mine:0,n:0,news:[],riv:m.riv.map(v=>({...v}))};go("auction")})},
+auction(){const m=s.mk[s.team],a=s.auc,v=t.rev*s.val,first=!a.n,b1=first?m.open:a.high+m.step,b2=b1+m.step*2,top=Math.max(v,b2,m.ask)*1.04,lead=a.lead==null?"Nobody":a.lead=="me"?"You":RIVALS[a.lead].n;
+ const line=(n,d,bid,cls,note)=>`<div class="bid ${cls}"><span><b>${n}</b><small>${note||d}</small></span><em><i style="width:${bid/top*100}%"></i><u style="left:${v/top*100}%"></u></em><b>${cls.includes("out")?"Out":bid?M(bid):"—"}</b></div>`;
+ app.innerHTML=`<h2>${first?"Three rivals are in the room":`${lead} lead${a.lead=="me"?"":"s"} at ${M(a.high)}`}</h2>
+${a.news.length?`<p class="say" role="status">${a.news.map(i=>`<b>${RIVALS[i].n}</b> dropped out. ${RIVALS[i].out}`).join("<br>")}</p>`:`<p>${first?`The bidding opens at ${M(m.open)}. The sellers are asking ${M(m.ask)}, and they can refuse a winning bid that's too low.`:"No one dropped out this round."}</p>`}
+<div>${line("You","Dot Marlowe's bid",a.mine,"me")}${a.riv.map(r=>line(RIVALS[r.id].n,RIVALS[r.id].d,r.bid,(r.out?"out ":"")+(a.lead===r.id?"lead":""))).join("")}<p class="key"><u></u>Your valuation, ${M(v)}</p></div>
+<div class="btns"><button class="go" id="b1" ${b1>limit()?"disabled":""}>Bid ${M(b1)}</button><button class="go" id="b2" ${b2>limit()?"disabled":""}>Jump to ${M(b2)}</button><button class="alt" id="pass">Pass on this team</button></div>
+<p>${b1>limit()?`Dot can't go higher. Her cash plus the most the league lets this team borrow is ${M(limit())}.`:b1>v+5?`<b class="neg">The next bid is ${M(b1-v)} above your valuation.</b> Winning at the wrong price is how buyers lose money.`:`The next bid is ${M(v-b1)} under your valuation.`}</p>
+${ask("s-auction")}`;
+ const play=(x,j)=>{const r=bidRound(s,x,j);if(r=="won"){s.bid=a.high;go("finance")}else go(r=="live"?"auction":"counter")};
+ on("#b1",()=>play(b1));on("#b2",()=>play(b2,true));on("#pass",()=>go("passed"))},
+counter(){const m=s.mk[s.team],v=t.rev*s.val,ok=m.reserve<=limit();app.innerHTML=`<h2>You outlasted everyone, but the sellers want more</h2>
+<p class="say">Your ${M(s.auc.high)} was the top bid. The sellers won't take less than <b>${M(m.reserve)}</b>.</p>
+<p>That's ${X(m.reserve/t.rev)} revenue, ${m.reserve>v?`${M(m.reserve-v)} above`:`${M(v-m.reserve)} below`} your valuation.${ok?"":` It's also more than Dot can pay.`}</p>${ask("s-counter")}
+<div class="btns"><button class="go" id="next" ${ok?"":"disabled"}>Pay ${M(m.reserve)}</button><button class="alt" id="pass">Pass on this team</button></div>`;
+ on("#next",()=>{s.bid=m.reserve;go("finance")});on("#pass",()=>go("passed"))},
+passed(){const m=s.mk[s.team];if(!m.res){m.res=passResult(s);m.res.irr=typical(s.sport,s.team,m.res.price);m.sold=m.res.who==null?"Pulled off the market":`Sold to ${RIVALS[m.res.who].n} for ${M(m.res.price)}`}
+ const r=m.res,good=r.irr<R.target-.01;app.innerHTML=`<h2>${good?"Good pass":"That one might sting"}</h2>
+<p class="say">${r.who==null?`Nobody met the sellers' minimum of ${M(r.price)}, so they kept the ${t.name}.`:`${RIVALS[r.who].n} bought the ${t.name} for ${M(r.price)}, or ${X(r.price/t.rev)} revenue.`}</p>
+<p>At ${M(r.price)}, an average owner would earn about <b>${P(r.irr)} a year</b>. Dot wants 10%. ${good?"You'd have needed to run the team very well to get there.":"A decent owner could have gotten there."}</p>
+${tip("How is that estimated?","The game plays 150 versions of the next five seasons at that price, with random questions, choices and luck, and about 15% debt. This is the middle result.")}
+<button class="go" id="next">See the other teams</button>`;on("#next",()=>go("list"))},
+finance(){const cap=capOf(s,t.rev),min=Math.max(0,Math.ceil((s.bid-sp(s).cash)/10)*10),v=t.rev*s.val;if(s.debt<min||s.debt>cap||!s.debt)s.debt=clamp(r10(Math.min(s.bid*.2,cap*.6)),min,cap);
+ app.innerHTML=`<h2>You won the ${t.name}</h2><p class="say">The price is ${M(s.bid)}, or ${X(s.bid/t.rev)} revenue. That's ${s.bid>v+5?M(s.bid-v)+" above":s.bid<v-5?M(v-s.bid)+" below":"right at"} your valuation. Now decide how to pay for it.</p>
+<div class="two"><div><label for="debt">How much to borrow<output id="do"></output><input type="range" id="debt" min="${min}" max="${cap}" step="10" value="${s.debt}"></label><div id="sum"></div></div>
+<div><h3>Dot's total gain if the team's value…</h3><div id="what"></div></div></div>
+${ask("s-finance")}
+<button class="go" id="next">Close the deal</button>`;
+ const f=()=>{s.debt=+$("#debt").value;const e=s.bid-s.debt,i=s.debt*R.rate;$("#do").textContent=M(s.debt);
+  $("#sum").innerHTML=rows([["Dot's cash (equity)",M(e)],["Yearly interest, about",M(i)],["Operating profit after interest",M(t.rev-t.pay-t.other-i),"tot"]]);
+  const q=[["Rises 50%",.5],["Rises 20%",.2],["Stays flat",0],["Falls 20%",-.2]].map(([n,g])=>[n,s.bid*g/e]);$("#what").innerHTML=q.map(([n,g])=>`<div class="bar ${g<0?"me":""}"><span>${n}</span><i style="width:${Math.abs(g)*100}%"></i><b>${g>0?"+":g<0?"−":""}${Math.round(Math.abs(g)*100)}%</b></div>`).join("")+`<p>Before interest and cash flow.</p>`};
+ $("#debt").addEventListener("input",f);f();on("#next",()=>{if(!s.plan)newQuestions();s.picks=[];s.fin=[];go("year")})},
+year(){const i=s.picks.length,y=qs(s,i);app.innerHTML=`<p><b>Year ${i+1} of 5: ${sp(s).adj} decision</b></p><h2>${y.t}</h2><p>${words(y.d)}</p><div class="pick">${y.c.map((c,k)=>`<button id="pick${k}">${c.n}<span>${words(c.h)}</span></button>`).join("")}</div>${ask(y.id)}`;
+ y.c.forEach((c,k)=>on("#pick"+k,()=>{s.picks.push(k);go("money")}))},
+money(){const i=s.picks.length-1,y=qm(s,i),sale=y.c.some(c=>c.sale);app.innerHTML=`<p><b>Year ${i+1} of 5: money decision</b></p><h2>${y.t}</h2><p>${words(y.d)}</p>
+<div class="pick">${y.c.map((c,k)=>{const z=own({...s,fin:[...s.fin,k]},true).pop();const eff=sale?[]:[[z.net<0?"Savings":"Debt",M(Math.abs(z.net))],["Interest",M(z.int)],["Dot's cash",z.dot>.5?"+"+M(z.dot):z.dot<-.5?M(z.dot):"$0"],["Dot owns",Math.round(z.keep*100)+"%"]];
+ return`<button id="pick${k}">${c.n}<span>${words(c.h)}</span>${eff.length?`<span class="nums">${eff.map(([n,v])=>`<b class="${v[0]=="−"?"neg":""}">${v}<small>${n}</small></b>`).join("")}</span>`:""}</button>`}).join("")}</div>
+${!sale?"<p>The numbers on each option are year-end estimates, assuming average luck.</p>":""}${ask(y.id)}<button class="alt" id="undo">Change my ${sp(s).adj} decision</button>`;
+ y.c.forEach((c,k)=>on("#pick"+k,()=>{s.fin.push(k);go("recap")}));on("#undo",()=>{s.picks.pop();go("year")})},
+recap(){const h=own(s),z=h[h.length-1],i=h.length,fin=qm(s,i-1).c[s.fin[i-1]],moved=z.moved,g9=games(s,z.wins)/(s.sport=="fb"?17:162),did=words(fin.did||"");
+ app.innerHTML=`<p><b>Year ${i} results</b></p><h2>${g9>=.56?"A playoff team":g9>=.5?"A winning season":g9>=.4?"Getting respectable":"Still a rough season"}: ${rec(s,z.wins)}</h2>
+<p class="say">${z.note?z.note+" ":""}${z.ev} ${did}${Math.abs(moved)>.0005?` Interest rates moved, so you now pay ${P(z.rate)}.`:""}</p>
+<div class="two"><div><h3>This year's cash</h3>${rows([[`Revenue (${z.g<0?"down":"up"} ${P(Math.abs(z.g))})`,M(z.rev)],["Player payroll",M(-z.pay)],["Everything else",M(-z.other)],[`Interest at ${P(z.rate)}`,M(-z.int)],z.once&&["One-time costs",M(-z.once)],z.onceIn&&["One-time cash in",M(z.onceIn)],["Cash left over",M(z.cash),"tot"],z.inn&&[z.inject?"New money from Dot":"New partner's cash",M(z.inn)],z.div&&["Paid out to owners",M(-z.div)],z.call&&["Emergency cash from Dot",M(z.call)]])}</div>
+<div><h3>What the team is worth</h3>${chart(h)}<p>An estimate, if you sold today. At ${X(z.mult)} revenue, the owners' share is ${M(z.value-z.net)}.</p></div></div>
+${z.call?`<p class="neg"><b>The team hit its debt limit, so Dot had to cover ${M(z.call)} herself.</b></p>`:""}
+${ask("s-recap")}
+<button class="go" id="next">${i<5?"On to year "+(i+1):"Sell the team"}</button>`;on("#next",()=>go(i<5?"year":"end"))},
+end(){const r=sell(s),g=r.irr>=.15?"A+":r.irr>=.12?"A":r.irr>=.1?"A−":r.irr>=.07?"B":r.irr>=.03?"C":r.irr>=0?"D":"F",z=r.h[4];
+ const br=[["Revenue growth",r.growth],["Change in multiple",r.multi],["Cash the team made",r.cashMade],["Fees and partners",r.shared]].filter(b=>Math.abs(b[1])>.5),mx=Math.max(...br.map(b=>Math.abs(b[1])),1);
+ const calls=callsOf();
+ const cm=Math.max(...calls.map(c=>Math.abs(c.d)),.001),txt=`Buy the Team: I bought the ${full(t)} for ${M(s.bid)} and sold for ${M(r.price)}. ${X(r.moic)} MOIC, ${P(r.irr)} IRR, grade ${g}.`;
+ app.innerHTML=`<h2>${r.irr>=.1?"Dot got her 10%":r.irr>=0?"Dot made money, but missed her 10%":"Dot lost money"}</h2>
+<div class="big"><div><b>${g}</b>Grade</div><div><b>${X(r.moic)}</b>MOIC</div><div><b>${P(r.irr)}</b>IRR</div></div>
+<div class="two"><div><h3>The sale</h3>${rows([["Bought for",`${M(s.bid)} (${X(r.m0)})`],["Sold for",`${M(r.price)} (${X(r.price/z.rev)})`],r.late&&["Paid two years later",M(r.late)],r.fee&&["Bank's fee",M(-r.fee)],[r.net>=0?"Debt repaid":"Savings added",M(-r.net)],r.keep<1&&["Dot's share of the rest",Math.round(r.keep*100)+"%"],["Dot got back in total",M(r.back),"tot"],["Dot put in",M(r.put)]])}</div>
+<div><h3>Where the ${r.gain>=0?"gain":"loss"} of ${M(Math.abs(r.gain))} came from</h3>${br.map(([n,v])=>`<div class="bar ${v<0?"me":""}"><span>${n}</span><i style="width:${Math.abs(v)/mx*100}%"></i><b>${v>0?"+":""}${M(v)}</b></div>`).join("")}<p>Red bars hurt the return.</p></div></div>
+<div><h3>Which decisions mattered</h3><p>Each bar shows how much your choice changed the yearly return, compared with the best other option and the same luck.</p>${calls.map(c=>`<div class="bar call ${c.d<-.0005?"me":""}"><span>${c.n}<small>Year ${c.i+1}, ${c.key=="fin"?"money":sp(s).adj}${c.d<-.0005?`. Better: “${c.b}”`:""}</small></span><i style="width:${Math.abs(c.d)/cm*100}%"></i><b>${c.d>=.0005?"+":c.d<-.0005?"−":""}${Math.abs(c.d*100).toFixed(1)} pts</b></div>`).join("")}</div>
+<div><h3>Dot's cash, year by year</h3><div class="flows">${r.flows.map((f,i)=>`<div><b class="${f<-.5?"neg":""}">${f>.5?"+":""}${Math.abs(f)<.5?"$0":M(f)}</b>${i?"Year "+i:"Start"}</div>`).join("")}</div></div>
+${ask("s-end")}${tip("Show me the math",`MOIC = ${M(r.back)} ÷ ${M(r.put)} = ${X(r.moic)}. The IRR is the yearly rate that makes Dot's cash flows above add up to zero in today's money. In a spreadsheet, type them in a row and use =IRR(). If all the money goes in at the start and comes out in year 5, that's the same as MOIC^(1/5) − 1.`)}
+<p class="say"><b>Dot wants to talk.</b> She has three quick questions about her money. They're all about this deal.</p>
+<div class="btns"><button class="go" id="meet">Meet with Dot</button><button class="alt" id="memo">Skip to the deal memo</button></div>
+<h3>Play again</h3><div class="btns"><button class="alt" id="next">New game</button><button class="alt" id="same">Same questions, new choices</button><button class="alt" id="newq">Same team, new questions</button><button class="alt" id="copy">Copy my result</button></div><p id="cp" role="status"></p>`;
+ on("#meet",()=>{s.dot=null;dotSet();go("dot")});on("#memo",()=>go("memo"));on("#next",fresh);on("#same",()=>{s.dot=null;s.picks=[];s.fin=[];go("finance")});on("#newq",()=>{s.dot=null;s.plan=null;s.picks=[];s.fin=[];s.luck=newGame(seed(),s.sport).luck;go("finance")});on("#copy",()=>{const no=()=>$("#cp").textContent=txt;try{navigator.clipboard.writeText(txt).then(()=>$("#cp").textContent="Copied.",no)}catch{no()}})},
+dot(){const D=s.dot,x=D.qs[D.i],done=D.pick!=null,ok=D.pick===0,last=D.i==2;app.innerHTML=`<p><b>Dot's question ${D.i+1} of 3</b></p><h2>${x.q}</h2>
+<div class="pick">${x.o.map(k=>`<button id="ans${k}" ${done?"disabled":""} class="${done?k===0?"right":k===D.pick?"wrong":"":""}">${x.a[k]}${done&&k===0?`<span>Right answer</span>`:done&&k===D.pick?`<span>Your answer</span>`:""}</button>`).join("")}</div>
+${done?`<p class="say" role="status"><b>${ok?["“Exactly.”","“Good, that's what I thought.”","“Now I get it.”"][D.i]:["“Hmm, not quite.”","“My accountant says otherwise.”","“Close, but no.”"][D.i]}</b> ${x.why}</p><button class="go" id="next">${last?"Finish the meeting":"Next question"}</button>`:tip("Need a hint?",x.hint)}`;
+ x.o.forEach(k=>on("#ans"+k,()=>{D.pick=k;if(k===0)D.right++;draw();$("#next").focus({preventScroll:true});$("#next").scrollIntoView({block:"nearest"})}));
+ if(done)on("#next",()=>{if(last)return go("verdict");D.i++;D.pick=null;go("dot")})},
+verdict(){const n=s.dot.right;app.innerHTML=`<h2>${["Dot is going to need a minute","Dot has a few more questions","Dot is impressed","Dot wants to hire you again"][n]}</h2><div class="big"><div><b>${n} of 3</b>Answers right</div></div>
+<p class="say">${["“You made some bold choices with my truck money. Let's go over the numbers again, slowly.”","“You got me through the deal. Next time, explain it like I'm buying a truck.”","“You know this deal well. One more read of the numbers and you'd have had them all.”","“You didn't just run my team, you can explain it. My cousin wants to buy one too.”"][n]}</p>
+<p>${n==3?"Explaining a deal simply is a big part of a banker's job.":"The answers are all on your results page if you want another look."} Last step: the deal memo that sums it all up.</p>
+<div class="btns"><button class="go" id="next">See the deal memo</button><button class="alt" id="back">Back to my results</button></div>`;on("#next",()=>go("memo"));on("#back",()=>go("end"))},
+memo(){const m=memo(),day=new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}),mx=Math.max(...m.drv.map(d=>Math.abs(d[1])));let who="";try{who=localStorage.getItem("btt-name")||""}catch{}who=s.who??who;
+ app.innerHTML=`<label for="who" class="who">Your name for the memo (optional)<input id="who" maxlength="40" autocomplete="name"></label>
+<article class="memo"><h2>Deal memo: ${m.title}</h2><p class="ctx">To: Dot Marlowe<span id="from"></span><br>${day}</p><p class="lead">${m.line}</p>
+<div class="facts">${m.facts.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}</div>
+<div class="two"><div><h3>Why we bought it</h3><p>${m.why}</p></div><div><h3>How we paid</h3><p>${m.pay}</p></div></div>
+<h3>What we did</h3><div class="yrs">${m.years.map(y=>`<div><b>${y[0]}<small>${y[1]}</small></b><span>${y[2]}</span><span>${y[3]}</span></div>`).join("")}</div>
+<h3>Where the result came from</h3><p>${m.drvLine}</p><div>${m.drv.map(([n,v])=>`<div class="bar ${v<0?"me":""}"><span>${n}</span><i style="width:${Math.abs(v)/mx*100}%"></i><b>${v>0?"+":""}${M(v)}</b></div>`).join("")}</div>
+<div class="two"><div><h3>Main risks</h3><ul>${m.risks.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>What we'd do differently</h3><p>${m.next}</p></div></div>
+<p class="ctx">Made in Buy the Team, a simulation with invented teams and numbers.</p></article>
+<div class="btns"><button class="go" id="pdf" hidden>Download as PDF</button><button class="alt" id="copy">Copy as text</button><button class="alt" id="back">Back to my results</button><button class="alt" id="next">New game</button></div><p id="cp" role="status"></p>${ask("s-memo")}`;
+ const inp=$("#who"),say=x=>$("#cp").textContent=x,set=()=>{$("#from").textContent=inp.value.trim()?" · From: "+inp.value.trim():""};inp.value=who;set();
+ inp.addEventListener("input",()=>{s.who=inp.value;set();try{localStorage.setItem("btt-name",inp.value)}catch{}});
+ const btn=$("#pdf");(async()=>{try{saver??=window.claude?await window.claude.use?.("downloads"):{save:async({filename,data})=>{const u=URL.createObjectURL(data),l=document.createElement("a");l.href=u;l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}};if(!saver)return;await wantPdf();btn.hidden=false}catch{}})();
+ btn.addEventListener("click",async()=>{try{await saver.save({filename:"Deal memo - "+m.title+".pdf",data:memoPdf(m,inp.value.trim(),day)});say("Memo saved.")}catch{say("The PDF wasn't saved. You can copy the memo as text instead.")}});
+ on("#copy",()=>{const no=()=>say("Copying was blocked. Select the memo text above to copy it.");try{navigator.clipboard.writeText(memoText(m,inp.value.trim())).then(()=>say("Copied."),no)}catch{no()}});
+ on("#back",()=>go("end"));on("#next",fresh)}
+};
+function fresh(){go("sport")}
+function draw(){if(s.step=="sport")s=Object.assign(newGame(seed()),{step:"sport"});t=team(s);const b=s.step=="list"||s.step=="sport",f=s.sport=="fb",q=b?sp(s).teams[f?1:0]:t;$("#bbx").style.display=$("#bat").style.display=f?"none":"";$("#fbx").style.display=$("#ball").style.display=f?"":"none";hero.className=b&&!s.mk.some(m=>m.sold)?"":"small";$("#hero svg").setAttribute("viewBox",(!hero.className&&innerWidth<700?180:0)+" 0 1200 460");
+ $("#hills").style.display=q.hill?"":"none";$("#town").style.display=q.hill?"none":"";$("#water").setAttribute("fill",q.id=="sls"?"url(#lk)":"#6fb3b5");$("#crest").textContent=q.name[0];board();tools();V[s.step]();const a=$("#ask");if(a){a.addEventListener("click",()=>learn(a.dataset.id));learn(a.dataset.id,true)}}
+const start=d=>{if(d?.s?.v==3&&V[d.s.step]){s=d.s;seen=d.seen||seen;tips=d.tips||tips}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
